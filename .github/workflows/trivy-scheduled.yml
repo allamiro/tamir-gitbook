@@ -1,16 +1,25 @@
 name: Weekly security scan
 
 # Rescans the latest published image every week so newly disclosed CVEs in
-# already-shipped layers surface in the Security tab without a new release.
+# already-shipped layers surface in the Security tab without a new release,
+# and after every publish from main so fixed alerts close right away.
 
 on:
   schedule:
     - cron: "0 6 * * 1"  # Every Monday at 06:00 UTC
+  workflow_run:
+    workflows: ["Build & Publish (Docker Hub + GHCR)"]
+    types: [completed]
+    branches: ["main"]
   workflow_dispatch: {}
 
 jobs:
   scan:
     name: Scan published image for CVEs
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
