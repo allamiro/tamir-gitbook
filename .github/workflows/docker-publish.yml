@@ -59,6 +59,12 @@ jobs:
 
       - uses: docker/setup-buildx-action@v4
 
+      # Changes the build cache key once a day, so the layer that upgrades the
+      # Alpine packages and npm is not replayed from an old build
+      - name: Date for the security refresh layer
+        id: date
+        run: echo "today=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
       - name: Docker metadata (labels)
         id: meta
         uses: docker/metadata-action@v6
@@ -91,6 +97,7 @@ jobs:
           context: .
           file: ./Dockerfile
           platforms: ${{ matrix.platform }}
+          build-args: SECURITY_REFRESH=${{ steps.date.outputs.today }}
           push: false
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=build-${{ matrix.platform }}
@@ -104,6 +111,7 @@ jobs:
           context: .
           file: ./Dockerfile
           platforms: ${{ matrix.platform }}
+          build-args: SECURITY_REFRESH=${{ steps.date.outputs.today }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=build-${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=build-${{ matrix.platform }}

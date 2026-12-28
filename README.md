@@ -158,7 +158,8 @@ Every merge to `main` publishes rolling multi-arch images (`latest`, `main`, `sh
 
 ## 🔐 Security
 
-- 🛡️ **Trivy scans** run on every published image and weekly against `latest`; findings appear under Security → Code scanning. The image ships with **zero known CRITICAL/HIGH vulnerabilities**: the Alpine base packages are upgraded to their latest security releases at build time (the official `node` image can lag Alpine's fixes), and every patchable package in the legacy engine tree is replaced with a fixed release at build time ([`scripts/patch-vulnerable-deps.sh`](scripts/patch-vulnerable-deps.sh)); the four unpatchable findings are risk-assessed and documented in [`.trivyignore`](.trivyignore).
+- 🛡️ **Trivy scans** run on every published image and weekly against `latest`; findings appear under Security → Code scanning. The image aims for **zero open CRITICAL/HIGH findings**: the Alpine base packages are upgraded to their latest security releases at build time (the official `node` image can lag Alpine's fixes), and every patchable package in the legacy engine tree is replaced with a fixed release at build time ([`scripts/patch-vulnerable-deps.sh`](scripts/patch-vulnerable-deps.sh)); the findings with no usable fix are risk-assessed and documented in [`.trivyignore`](.trivyignore).
+- 🔄 **Daily security refresh**: when the published image has a finding, a workflow rebuilds it with current packages, smoke-tests it and publishes it; updates for nested npm packages are tested and proposed automatically ([`security-refresh.yml`](.github/workflows/security-refresh.yml)).
 - ✍️ **Cosign signatures** (keyless, GitHub OIDC) on every published manifest:
 
   ```bash

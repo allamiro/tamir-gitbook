@@ -64,6 +64,17 @@ image version.
    Docker Hub + GHCR automatically; versioned releases are cut weekly (or on
    demand) and group all merges since the previous release into one tag
 
+## Issues and labels
+
+Open an issue before starting larger work, and link it from the pull request
+with `Closes #12` so that merging closes it. Pull requests are labelled
+automatically from the files they change
+([`.github/labeler.yml`](.github/labeler.yml)) and from their title: `feat:`
+adds `enhancement`, `fix:` adds `bug`, `docs:` adds `documentation`. For
+issues, use one type label (`bug`, `enhancement`, `documentation`,
+`question`) plus the area it concerns (`ci`, `cli`, `docker`, `security`,
+`theme`, `windows`).
+
 ## Vendored GitBook CLI (`gitbook-cli/`)
 
 The `gitbook-cli/` directory is a vendored, maintained copy of the deprecated
