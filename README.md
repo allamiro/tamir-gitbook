@@ -1,15 +1,38 @@
-# 📚 Tamir-GitBook
+<div align="center">
 
-[![Build & Publish](https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-publish.yml)
-[![CI](https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-image.yml/badge.svg)](https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-image.yml)
-[![Tests](https://github.com/allamiro/tamir-gitbook/actions/workflows/tests.yml/badge.svg)](https://github.com/allamiro/tamir-gitbook/actions/workflows/tests.yml)
-[![Release](https://img.shields.io/github/v/release/allamiro/tamir-gitbook?logo=github)](https://github.com/allamiro/tamir-gitbook/releases)
-[![Docker Pulls](https://img.shields.io/docker/pulls/allamiro1/tamir-gitbook-wiki?logo=docker)](https://hub.docker.com/r/allamiro1/tamir-gitbook-wiki)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+<img src="docs/images/book-icon.svg" alt="Tamir GitBook icon: an open book with the letter T" width="110">
 
-A lightweight Docker image for **self-hosting GitBook wikis**, optimized for fast setup and minimal resource usage. Runs on **current Node.js LTS (24)** thanks to this repo's [maintained GitBook CLI](#-maintained-gitbook-cli) — the abandoned upstream CLI's bundled npm was the real source of the infamous modern-Node crashes, and with it replaced, the classic GitBook 3.2.3 engine installs, builds, and serves cleanly on today's Node.
+# Tamir GitBook
 
-**Looking for a working `gitbook-cli` replacement?** Upstream was deprecated years ago and breaks on every Node newer than 10. This project is a maintained continuation: the same `gitbook build` / `gitbook serve` workflow, running on Node 10 through 26, available as a [Docker image](#-quick-start) or an [npm package](#-maintained-gitbook-cli). If you got here from an error like `cb.apply is not a function` or `primordials is not defined`, see [Legacy GitBook errors this project fixes](#-legacy-gitbook-errors-this-project-fixes).
+**Self-host classic GitBook wikis on current Node.js.**<br>
+Write Markdown, start one container, and read your book at `localhost:4000`.
+
+<p>
+  <a href="https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-publish.yml"><img src="https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-publish.yml/badge.svg" alt="Build and publish status"></a>
+  <a href="https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-image.yml"><img src="https://github.com/allamiro/tamir-gitbook/actions/workflows/docker-image.yml/badge.svg" alt="CI status"></a>
+  <a href="https://github.com/allamiro/tamir-gitbook/actions/workflows/tests.yml"><img src="https://github.com/allamiro/tamir-gitbook/actions/workflows/tests.yml/badge.svg" alt="Tests status"></a>
+</p>
+<p>
+  <a href="https://github.com/allamiro/tamir-gitbook/releases"><img src="https://img.shields.io/github/v/release/allamiro/tamir-gitbook?logo=github" alt="Latest release"></a>
+  <a href="https://hub.docker.com/r/allamiro1/tamir-gitbook-wiki"><img src="https://img.shields.io/docker/pulls/allamiro1/tamir-gitbook-wiki?logo=docker" alt="Docker pulls"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-blue.svg" alt="License: Apache 2.0"></a>
+</p>
+
+[Quick start](#-quick-start) &nbsp;&nbsp; [Themes](themes/README.md) &nbsp;&nbsp; [Command line](#-maintained-gitbook-cli) &nbsp;&nbsp; [Security](#-security) &nbsp;&nbsp; [Troubleshooting](#-troubleshooting-this-image)
+
+<img src="docs/images/wiki-screenshot.png" alt="The sample wiki in a browser: chapters and a search box in the sidebar, the introduction page on the right" width="820">
+
+</div>
+
+## Why this project
+
+The original `gitbook-cli` was deprecated years ago and breaks on every Node newer than 10, because of the npm version bundled inside it. This project maintains a replacement, so the GitBook 3.2.3 engine installs, builds and serves on today's Node.
+
+- **Same commands.** `gitbook build` and `gitbook serve` work as before, on Node 10 through 26.
+- **Two ways to run it.** Use the lightweight [Docker image](#-quick-start) on Node.js LTS (24), or install the [command line package](#-maintained-gitbook-cli) with npm.
+- **Kept patched.** The image is checked for known vulnerabilities every day and [rebuilt when a fix is available](#-security).
+
+Did an error like `cb.apply is not a function` or `primordials is not defined` bring you here? See [Legacy GitBook errors this project fixes](#-legacy-gitbook-errors-this-project-fixes).
 
 ## 🔎 Quick reference
 
@@ -24,7 +47,7 @@ A lightweight Docker image for **self-hosting GitBook wikis**, optimized for fas
 
 ## 🏷️ Supported tags
 
-Versions are cut automatically on every merge to `main` (Conventional Commits: `feat:` bumps minor, `fix:` bumps patch).
+Versions are cut weekly from `main` (Conventional Commits: `feat:` bumps minor, `fix:` bumps patch).
 
 | Tag | Meaning | Use it when |
 |-----|---------|-------------|

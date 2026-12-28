@@ -260,4 +260,4 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ secrets.DOCKERHUB_USERNAME }}/tamir-gitbook-wiki
           readme-filepath: docs/dockerhub-overview.md
-          short-description: "GitBook wiki server on Node 24 LTS, maintained CLI, zero known CVEs. Multi-arch, signed."
+          short-description: "GitBook wiki server on Node 24 LTS, maintained CLI, scanned daily. Multi-arch, signed."
