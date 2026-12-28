@@ -1,0 +1,622 @@
+/* Theme: Runbook — for operations and incident guides.
+ * Dark by default, signal orange, road-sign headings. Steps get large numbers,
+ * a danger callout cannot be missed, and one click selects a whole command.
+ * The Sepia reading mode is a light version for daylight and printing.
+ * Change the colour by editing --tg-accent, here and in the two reading modes.
+ * Selected via book.json:  "styles": { "website": "themes/runbook.css" }
+ */
+
+:root {
+    color-scheme: dark;
+    --tg-accent: #ff7d4f;
+    --tg-bg: #111113;
+    --tg-sidebar-bg: #0b0b0c;
+    --tg-panel: #1d1d20;
+    --tg-border: #303035;
+    --tg-control: #77777f;
+    --tg-text: #eeeeec;
+    --tg-muted: #a9a9b0;
+    --tg-code-chip: #28282c;
+    --tg-code-bg: #050506;
+    --tg-code-text: #f1f1ef;
+    --tg-code-comment: #96969e;
+    --tg-code-keyword: #ff9a76;
+    --tg-code-string: #b6dd8b;
+    --tg-code-number: #f3cd6b;
+    --tg-code-name: #92c9f2;
+    --tg-info: #92c9f2;
+    --tg-tip: #a5d977;
+    --tg-warning: #ffcb47;
+    --tg-danger: #ff6b57;
+    --tg-on-alarm: #120502;
+    --tg-radius: 4px;
+    --tg-button-radius: 4px;
+    --tg-width: 800px;
+    --tg-size: 17px;
+    --tg-leading: 1.6;
+    --tg-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --tg-heading-font: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", "Arial Narrow", sans-serif;
+    --tg-heading-weight: 700;
+    --tg-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Reading modes, picked by the reader with the A button in the toolbar */
+.book.color-theme-1 {
+    color-scheme: light;
+    --tg-accent: #943400;
+    --tg-bg: #ece8df;
+    --tg-sidebar-bg: #e2ddd0;
+    --tg-panel: #f6f3ec;
+    --tg-border: #cbc4b3;
+    --tg-control: #847d6d;
+    --tg-text: #17160f;
+    --tg-muted: #565145;
+    --tg-code-chip: #dcd6c7;
+    --tg-code-bg: #1c1b17;
+    --tg-code-text: #f3efe5;
+    --tg-code-comment: #a7a293;
+    --tg-code-keyword: #ff9a76;
+    --tg-code-string: #b6dd8b;
+    --tg-code-number: #f3cd6b;
+    --tg-code-name: #92c9f2;
+    --tg-info: #1f4f7d;
+    --tg-tip: #35591a;
+    --tg-warning: #744700;
+    --tg-danger: #a81d10;
+    --tg-on-alarm: #ffffff;
+}
+
+.book.color-theme-2 {
+    color-scheme: dark;
+    --tg-accent: #e8784f;
+    --tg-bg: #000000;
+    --tg-sidebar-bg: #000000;
+    --tg-panel: #141416;
+    --tg-border: #26262a;
+    --tg-control: #6c6c74;
+    --tg-text: #c9c9c6;
+    --tg-muted: #95959c;
+    --tg-code-chip: #1b1b1e;
+    --tg-code-bg: #0e0e10;
+    --tg-code-text: #d2d2cf;
+    --tg-code-comment: #8b8b93;
+    --tg-code-keyword: #e88c6b;
+    --tg-code-string: #a2c67c;
+    --tg-code-number: #d8b660;
+    --tg-code-name: #83b4da;
+    --tg-info: #83b4da;
+    --tg-tip: #94c36b;
+    --tg-warning: #e3b53f;
+    --tg-danger: #e8604e;
+    --tg-on-alarm: #120502;
+}
+
+/* Worked out from the palette, so changing the accent changes these too */
+.book {
+    --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 11%, transparent);
+    --tg-scale: 1;
+}
+
+/* The reader's text size buttons */
+.book.font-size-0 { --tg-scale: 0.75; }
+.book.font-size-1 { --tg-scale: 0.875; }
+.book.font-size-3 { --tg-scale: 1.375; }
+.book.font-size-4 { --tg-scale: 2; }
+
+/* The reader's Serif button */
+.book.font-family-0 { --tg-font: Georgia, "Times New Roman", serif; }
+
+.book.book,
+.book.book .book-header,
+.book.book .book-summary {
+    font-family: var(--tg-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.book.book .book-body {
+    background: var(--tg-bg);
+    color: var(--tg-text);
+}
+
+/* ---- Sidebar ---- */
+
+.book.book .book-summary {
+    background: var(--tg-sidebar-bg);
+    border-right: 1px solid var(--tg-border);
+    color: var(--tg-muted);
+
+    & ul.summary {
+        padding: 4px 10px 32px;
+
+        & li a,
+        & li span {
+            margin: 1px 0;
+            padding: 8px 12px 8px 30px;
+            border-radius: var(--tg-radius);
+            background: transparent;
+            color: var(--tg-muted);
+            font-weight: 400;
+            line-height: 1.4;
+            white-space: normal;
+        }
+
+        @media (hover: hover) {
+            & li a:hover {
+                background: var(--tg-accent-soft);
+                color: var(--tg-text);
+                text-decoration: none;
+            }
+        }
+
+        & li.active > a {
+            background: var(--tg-accent-soft);
+            color: var(--tg-accent);
+            font-weight: 600;
+        }
+
+        & li b { font-weight: inherit; }
+        & li ul { padding-left: 14px; }
+
+        & li.header {
+            padding: 24px 12px 6px;
+            color: var(--tg-text);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        & li.divider {
+            margin: 16px 12px;
+            background: var(--tg-border);
+        }
+    }
+
+    & .exc-trigger { top: 11px; }
+}
+
+.book.book #book-search-input {
+    margin: 0 0 4px;
+    padding: 14px 10px 8px;
+    border: 0;
+    background: transparent;
+
+    & input {
+        padding: 8px 12px;
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-radius);
+        background: var(--tg-bg);
+        color: var(--tg-text);
+        font: inherit;
+    }
+
+    & input::placeholder { color: var(--tg-muted); opacity: 1; }
+}
+
+/* ---- Toolbar ---- */
+
+.book.book .book-header {
+    color: var(--tg-muted);
+
+    & .btn,
+    & h1 { color: var(--tg-muted); }
+
+    @media (hover: hover) {
+        & .btn:hover { color: var(--tg-text); }
+    }
+
+    & .dropdown-menu {
+        border: 1px solid var(--tg-border);
+        border-radius: 8px;
+        background: var(--tg-panel);
+
+        & .buttons { border-color: var(--tg-border); }
+        & .button { color: var(--tg-muted); }
+        @media (hover: hover) {
+            & .button:hover { color: var(--tg-text); }
+        }
+        & .dropdown-caret .caret-inner { border-bottom-color: var(--tg-panel); }
+    }
+}
+
+/* ---- Page ---- */
+
+.book.book .book-body .page-wrapper .page-inner {
+    max-width: var(--tg-width);
+    padding: 24px 20px 48px;
+}
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    overflow: visible;
+    background: transparent;
+    color: var(--tg-text);
+    font-family: var(--tg-font);
+    font-size: calc(var(--tg-size) * var(--tg-scale));
+    line-height: var(--tg-leading);
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+        margin: 1.8em 0 0.6em;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-weight: var(--tg-heading-weight);
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    & h1 { font-size: 2.5em; line-height: 1.08; }
+    & h2 { font-size: 1.6em; }
+    & h3 { font-size: 1.25em; }
+    & :is(h4, h5, h6) { font-size: 1em; }
+    & h6 { color: var(--tg-muted); }
+
+    /* "# Welcome to *Harbour* Street" colours one word of a page title */
+    & h1 em { color: var(--tg-accent); font-style: normal; }
+
+    & :is(p, ul, ol, table, pre, blockquote) { margin: 0 0 1.1em; }
+    & li > :is(ul, ol) { margin: 0.25em 0; }
+    & li { margin: 0.25em 0; }
+    & li::marker { color: var(--tg-muted); }
+    & p { text-wrap: pretty; }
+
+    & a {
+        color: var(--tg-accent);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+    }
+
+    @media (hover: hover) {
+        & a:hover { text-decoration-thickness: 2px; }
+    }
+
+    & hr {
+        height: 1px;
+        margin: 2.5em 0;
+        background: var(--tg-border);
+    }
+
+    & img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--tg-radius);
+    }
+
+    & kbd {
+        padding: 0.1em 0.45em;
+        border: 1px solid var(--tg-control);
+        border-radius: 4px;
+        background: var(--tg-panel);
+        font-family: var(--tg-mono);
+        font-size: 0.85em;
+    }
+
+    /* Code */
+    & code {
+        padding: 0.12em 0.35em;
+        border-radius: 4px;
+        background: var(--tg-code-chip);
+        color: var(--tg-text);
+        font-family: var(--tg-mono);
+        font-size: 0.88em;
+        overflow-wrap: anywhere;
+    }
+
+    & code::before,
+    & code::after { content: none; }
+
+    & pre {
+        padding: 1em 1.15em;
+        border-radius: var(--tg-radius);
+        background: var(--tg-code-bg);
+        color: var(--tg-code-text);
+        line-height: 1.6;
+        overflow: auto;
+    }
+
+    & pre > code {
+        padding: 0;
+        background: none;
+        color: inherit;
+        overflow-wrap: normal;
+    }
+
+    & :is(.hljs-comment, .hljs-quote) { color: var(--tg-code-comment); }
+    & :is(.hljs-keyword, .hljs-selector-tag, .hljs-section, .hljs-doctag) { color: var(--tg-code-keyword); }
+    & :is(.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-bullet, .hljs-addition) { color: var(--tg-code-string); }
+    & :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-builtin-name, .hljs-type, .hljs-params, .hljs-meta, .hljs-link) { color: var(--tg-code-number); }
+    & :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name, .hljs-tag, .hljs-variable, .hljs-template-variable, .hljs-selector-id, .hljs-selector-class, .hljs-deletion) { color: var(--tg-code-name); }
+
+    /* Tables */
+    & table { font-variant-numeric: lining-nums tabular-nums; }
+
+    & table :is(tr, tr:nth-child(2n)) {
+        border: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    & table :is(th, td) {
+        padding: 0.6em 0.9em;
+        border: 0;
+        border-bottom: 1px solid var(--tg-border);
+        vertical-align: top;
+    }
+
+    & table th { font-weight: 600; text-align: left; }
+
+    /* Labels: <b class="tg-get">GET</b>, <b class="tg-warning">Warning</b> */
+    & :is(.tg-get, .tg-note),
+    & blockquote:has(> p:first-child > .tg-note) { --tg-label: var(--tg-info); }
+    & :is(.tg-post, .tg-tip),
+    & blockquote:has(> p:first-child > .tg-tip) { --tg-label: var(--tg-tip); }
+    & :is(.tg-put, .tg-warning),
+    & blockquote:has(> p:first-child > .tg-warning) { --tg-label: var(--tg-warning); }
+    & :is(.tg-delete, .tg-danger),
+    & blockquote:has(> p:first-child > .tg-danger) { --tg-label: var(--tg-danger); }
+
+    & b[class^="tg-"] {
+        display: inline-block;
+        padding: 0.2em 0.55em;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--tg-label) 13%, transparent);
+        color: var(--tg-label);
+        font-size: 0.8em;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    & b:is(.tg-get, .tg-post, .tg-put, .tg-delete) { font-family: var(--tg-mono); }
+    & :is(h1, h2, h3) b[class^="tg-"] { font-size: 0.62em; vertical-align: 0.18em; }
+
+    /* A quote. With a label at the start it becomes a callout. */
+    & blockquote {
+        padding: 0 0 0 1.5em;
+        border: 0;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 1.15em;
+    }
+
+    & blockquote > :last-child { margin-bottom: 0; }
+
+    & blockquote:has(> p:first-child > b[class^="tg-"]) {
+        padding: 1em 1.2em;
+        border-radius: var(--tg-radius);
+        background: color-mix(in srgb, var(--tg-label) 9%, var(--tg-bg));
+        font-family: inherit;
+        font-size: 1em;
+    }
+
+    & blockquote > p:first-child > b[class^="tg-"]:first-child { margin-right: 0.4em; }
+
+    /* Footnotes */
+    & sup { font-size: 0.72em; line-height: 0; }
+
+    & blockquote[id^="fn_"] {
+        margin-top: 2em;
+        padding: 0;
+        color: var(--tg-muted);
+        font-family: inherit;
+        font-size: 0.88em;
+    }
+
+    & .site-footer { color: var(--tg-muted); }
+    & .site-footer-heart { color: var(--tg-danger); }
+}
+
+/* ---- Search results ---- */
+
+.book.book #book-search-results .search-results {
+    color: var(--tg-text);
+
+    & .search-results-title {
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 24px;
+        font-weight: var(--tg-heading-weight);
+        opacity: 1;
+        text-align: left;
+        text-transform: none;
+    }
+
+    & .has-results .search-results-item {
+        color: var(--tg-text);
+
+        & a { color: var(--tg-accent); }
+        & p em { background: color-mix(in srgb, var(--tg-warning) 30%, transparent); color: inherit; }
+    }
+}
+
+/* ---- Previous, next and back to top ---- */
+
+.book.book .book-body .navigation {
+    color: var(--tg-muted);
+
+    @media (hover: hover) {
+        &:hover { color: var(--tg-accent); }
+    }
+}
+
+.book.book .back-to-top {
+    right: 24px;
+    bottom: 136px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--tg-control);
+    border-radius: var(--tg-button-radius);
+    background: var(--tg-panel);
+
+    & i {
+        position: static;
+        display: block;
+        color: var(--tg-muted);
+        font-size: 18px;
+        line-height: 42px;
+        text-align: center;
+    }
+
+    @media (hover: hover) {
+        &:hover i { color: var(--tg-accent); }
+    }
+}
+
+/* Wide screens: two buttons in the right margin, clear of the text */
+@media (min-width: 1241px) {
+    .book.book .book-body .page-wrapper .page-inner {
+        max-width: calc(var(--tg-width) + 176px);
+        padding-right: 88px;
+        padding-left: 88px;
+    }
+
+    .book.book .book-body .navigation {
+        top: auto;
+        right: 24px;
+        left: auto;
+        width: 44px;
+        min-width: 0;
+        height: 44px;
+        margin: 0 !important; /* GitBook's script sets an inline margin */
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-button-radius);
+        background: var(--tg-panel);
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .book.book .book-body .navigation-next { bottom: 24px; }
+    .book.book .book-body .navigation-prev { bottom: 76px; }
+}
+
+/* Narrow screens: full-width links that name the page they open */
+@media (max-width: 1240px) {
+    .book.book .book-body .navigation {
+        box-sizing: border-box;
+        padding: 18px 20px 28px;
+        border-top: 1px solid var(--tg-border);
+        color: var(--tg-text);
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: left;
+
+        &::after { content: attr(aria-label); }
+        & i { display: none; }
+    }
+
+    .book.book .book-body .navigation-next { text-align: right; }
+
+    .book.book .back-to-top { bottom: 104px; }
+}
+
+/* Wide tables scroll inside their own box, never the page */
+@media (max-width: 900px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        & td { min-width: 7em; }
+    }
+}
+
+@media (max-width: 600px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & h1 { font-size: 2em; }
+        & h2 { font-size: 1.45em; }
+    }
+}
+
+/* ---- Keyboard focus ---- */
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal :is(a, pre):focus-visible,
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book #book-search-input input:focus-visible,
+.book.book .book-header .btn:focus-visible,
+.book.book .book-header .button:focus-visible,
+.book.book .navigation:focus-visible,
+.book.book a:focus-visible {
+    outline: 2px solid var(--tg-accent);
+    outline-offset: 2px;
+}
+
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book .navigation:focus-visible { outline-offset: -2px; }
+
+/* ---- Runbook ---- */
+
+.book.book .book-header { border-bottom: 1px solid var(--tg-border); }
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    & h1 { font-size: 2.7em; line-height: 1; }
+    & h2 { font-size: 1.75em; }
+    & h3 { font-size: 1.35em; }
+
+    & pre { border: 1px solid var(--tg-border); }
+
+    /* One click selects the whole command */
+    & pre > code { user-select: all; -webkit-user-select: all; }
+
+    /* Steps */
+    & > ol {
+        padding: 0;
+        counter-reset: step;
+        list-style: none;
+    }
+
+    & > ol > li {
+        position: relative;
+        min-height: 5.6em;
+        margin: 0;
+        padding: 1.4em 0 0.6em 4.6em;
+        border-top: 1px solid var(--tg-border);
+        counter-increment: step;
+    }
+
+    & > ol > li::before {
+        position: absolute;
+        top: 0.62em;
+        left: 0;
+        min-width: 1.65em;
+        padding: 0 0.2em;
+        border-radius: 4px;
+        background: var(--tg-accent);
+        color: var(--tg-bg);
+        content: counter(step);
+        font-family: var(--tg-heading-font);
+        font-size: 1.9em;
+        font-weight: 700;
+        line-height: 1.65;
+        text-align: center;
+    }
+
+    & > ol > li > p:first-child { font-size: 1.1em; font-weight: 600; }
+
+    /* Warning: a solid label. Danger: the whole box is filled and striped. */
+    & b:is(.tg-warning, .tg-danger) { background: var(--tg-label); color: var(--tg-bg); }
+
+    & blockquote:has(> p:first-child > b.tg-warning) {
+        border: 2px solid var(--tg-warning);
+    }
+
+    & blockquote:has(> p:first-child > b.tg-danger) {
+        padding-top: 2em;
+        background:
+            repeating-linear-gradient(-45deg, var(--tg-on-alarm) 0 12px, transparent 12px 24px) top / 100% 12px no-repeat,
+            var(--tg-danger);
+        color: var(--tg-on-alarm);
+        font-size: 1.1em;
+        font-weight: 600;
+    }
+
+    & blockquote > p:first-child > b.tg-danger:first-child { background: var(--tg-on-alarm); color: var(--tg-danger); }
+    & blockquote:has(> p:first-child > b.tg-danger) a { color: inherit; }
+
+    & table th { border-bottom: 2px solid var(--tg-control); }
+}
+
+@media (max-width: 600px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & h1 { font-size: 2.1em; }
+        & > ol > li { padding-top: 4.7em; padding-left: 0; }
+    }
+}
