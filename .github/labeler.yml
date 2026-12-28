@@ -1,0 +1,20 @@
+# Labels applied to pull requests by .github/workflows/labeler.yml.
+# `feat:` / `fix:` titles map to enhancement / bug in that workflow.
+ci:
+  - changed-files:
+      - any-glob-to-any-file: ".github/workflows/**"
+cli:
+  - changed-files:
+      - any-glob-to-any-file: "gitbook-cli/**"
+docker:
+  - changed-files:
+      - any-glob-to-any-file: ["Dockerfile", ".dockerignore", "docker-compose*.yml", "scripts/smoke-test-image.sh"]
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ["*.md", "docs/**"]
+security:
+  - changed-files:
+      - any-glob-to-any-file: [".trivyignore", "SECURITY.md", "scripts/patch-vulnerable-deps.sh", "scripts/propose-security-patches*.js"]
+theme:
+  - changed-files:
+      - any-glob-to-any-file: ["themes/**", "gitbook-plugin-*/**"]
