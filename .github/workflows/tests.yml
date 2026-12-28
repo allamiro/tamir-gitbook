@@ -39,6 +39,7 @@ jobs:
             !node_modules
             !_book
             !gitbook-cli
+            !gitbook-plugin-modern-gradient/test
 
   link-check:
     name: Check Markdown links
