@@ -43,6 +43,7 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: main
+          persist-credentials: false   # the push below names its own token
 
       - name: Scan the published image
         uses: aquasecurity/trivy-action@v0.36.0
@@ -127,6 +128,17 @@ jobs:
           mv compatible.md summary.md
           echo "major=false" >> "$GITHUB_OUTPUT"
 
+      - name: Scan the patched image
+        if: steps.verify.outcome == 'success'
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: wiki:patched
+          severity: CRITICAL,HIGH
+          format: json
+          output: patched.json
+          timeout: 10m
+          trivyignores: .trivyignore
+
       - name: Open the pull request, or report what needs a person
         if: steps.propose.outputs.changed == 'true'
         env:
@@ -147,9 +159,16 @@ jobs:
             fi
           }
 
+          count() { jq '[.Results[]?.Vulnerabilities[]?] | length' "$1"; }
+          problem=""
           if [ "$TESTS" != "success" ]; then
+            problem="These updates fix known vulnerabilities but break the image's smoke tests, so they need a person."
+          elif [ "$(count patched.json)" -ge "$(count rebuilt.json)" ]; then
+            problem="These updates pass the smoke tests but do not lower the number of findings, so they need a person."
+          fi
+          if [ -n "$problem" ]; then
             {
-              echo "These updates fix known vulnerabilities but break the image's smoke tests, so they need a person."
+              echo "$problem"
               echo
               cat summary.md
               echo
@@ -163,10 +182,14 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
           git commit -m "$title" scripts/patch-vulnerable-deps.sh
-          git push --force origin "$BRANCH"
+          # Pushed with the pull request token when there is one: pushes with
+          # the built-in token do not start the checks of an open pull request
+          git push --force \
+            "https://x-access-token:${PR_TOKEN:-$GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" \
+            "HEAD:refs/heads/$BRANCH"
 
           {
-            echo "Found by Trivy in the built image. The patched image was built and passed the smoke tests."
+            echo "Found by Trivy in the built image. The patched image was built, passed the smoke tests and has fewer findings."
             echo
             cat summary.md
           } > body.md

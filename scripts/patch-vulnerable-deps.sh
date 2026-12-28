@@ -25,7 +25,8 @@ get() { # name version -> cached self-contained install
 
 replace() { # name from-version to-version
     name="$1"; from="$2"; to="$3"
-    find "$ROOT" -type d -name "$name" -path "*/node_modules/$name" -not -path '*/.bin/*' \
+    # ${name##*/}: the directory of @scope/pkg is called pkg
+    find "$ROOT" -type d -name "${name##*/}" -path "*/node_modules/$name" -not -path '*/.bin/*' \
     | while IFS= read -r dir; do
         pj="$dir/package.json"
         [ -f "$pj" ] || continue
@@ -43,7 +44,8 @@ replace() { # name from-version to-version
 # CommonJS entry point in front of it. Only touches the exact version named.
 adapt() { # name version commonjs-source
     name="$1"; version="$2"; source="$3"
-    find "$ROOT" -type d -name "$name" -path "*/node_modules/$name" \
+    # ${name##*/}: the directory of @scope/pkg is called pkg
+    find "$ROOT" -type d -name "${name##*/}" -path "*/node_modules/$name" \
     | while IFS= read -r dir; do
         [ -f "$dir/package.json" ] || continue
         [ ! -f "$dir/compat.cjs" ] || continue

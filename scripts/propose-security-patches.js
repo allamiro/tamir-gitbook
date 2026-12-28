@@ -33,16 +33,29 @@ function line(version) {
 const highest = (versions) => versions.slice().sort(compare).pop();
 const lowest = (versions) => versions.slice().sort(compare)[0];
 
-// Lowest version that fixes every advisory, staying in the installed release
-// line when each advisory has a fix there. null when any fix is unusable.
+// Lowest version that fixes every advisory. All fixes must hold on one release
+// line: 2.1.0 does not fix an advisory whose fixes are 1.2.0 and 2.3.0. The
+// installed line is tried first, then the newer ones. null when none works.
 function chooseTarget(installed, fixedLists) {
     const options = fixedLists.map((list) => list
         .split(',').map((v) => v.trim())
         .filter((v) => VERSION.test(v) && compare(v, installed) > 0));
     if (options.some((o) => o.length === 0)) return null;
-    const compatible = options.map((o) => o.filter((v) => line(v) === line(installed)));
-    if (compatible.every((o) => o.length > 0)) return highest(compatible.map(lowest));
-    return highest(options.map(lowest));
+    const candidates = [...new Set(options.flat().sort(compare).map(line))]
+        .sort((a, b) => (b === line(installed)) - (a === line(installed)));
+    for (const candidate of candidates) {
+        const needed = [];
+        const holds = options.every((o) => {
+            const here = o.filter((v) => line(v) === candidate);
+            if (here.length) { needed.push(lowest(here)); return true; }
+            // No fix listed on this line: fixed only if the line is newer than
+            // every listed fix
+            const any = options.flat().find((v) => line(v) === candidate);
+            return compare(any, highest(o)) > 0;
+        });
+        if (holds) return highest(needed);
+    }
+    return null;
 }
 
 function propose(report, script, { compatibleOnly = false } = {}) {

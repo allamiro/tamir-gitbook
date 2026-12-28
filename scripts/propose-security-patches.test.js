@@ -21,6 +21,10 @@ test('stays in the installed release line when a fix exists there', () => {
 test('covers every advisory, changing release line only when needed', () => {
     assert.strictEqual(chooseTarget('7.5.22', ['7.5.24', '8.0.0', '8.0.2']), '8.0.2');
 });
+test('never picks a version an advisory still affects on another line', () => {
+    assert.strictEqual(chooseTarget('1.0.0', ['1.2.0, 2.3.0', '2.1.0']), '2.3.0');
+    assert.strictEqual(chooseTarget('1.0.0', ['1.2.0, 3.0.0', '2.1.0']), '3.0.0');
+});
 test('compares versions numerically', () => {
     assert.strictEqual(chooseTarget('1.9.0', ['1.10.0', '1.9.5']), '1.10.0');
 });
