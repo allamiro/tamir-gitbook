@@ -261,3 +261,18 @@ jobs:
           repository: ${{ secrets.DOCKERHUB_USERNAME }}/tamir-gitbook-wiki
           readme-filepath: docs/dockerhub-overview.md
           short-description: "GitBook wiki server on Node 24 LTS, maintained CLI, scanned daily. Multi-arch, signed."
+
+  # The Security tab keeps the scheduled scan's alerts apart from this
+  # workflow's, so a rebuild only closes them once that scan runs again.
+  rescan:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write   # to dispatch the scan
+    steps:
+      - name: Rescan the published image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run trivy-scheduled.yml --ref main --repo "$GITHUB_REPOSITORY"
