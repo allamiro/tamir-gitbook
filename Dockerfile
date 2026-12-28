@@ -15,7 +15,13 @@ LABEL org.opencontainers.image.title="tamir-gitbook-wiki" \
 # shipping libssl3/libcrypto3 3.5.7-r0 after Alpine had fixed CVE-2026-14456
 # in 3.5.8-r0). Then install dependencies and keep the global npm current
 # (the base image's bundled npm lags on its own dependency patches).
-RUN apk upgrade --no-cache \
+#
+# CI passes the current date as SECURITY_REFRESH. Without it the build cache
+# replays this layer from an earlier build, and with it that build's outdated
+# packages, however often the image is rebuilt.
+ARG SECURITY_REFRESH=unset
+RUN echo "Security refresh: ${SECURITY_REFRESH}" \
+    && apk upgrade --no-cache \
     && apk add --no-cache \
     bash \
     curl \

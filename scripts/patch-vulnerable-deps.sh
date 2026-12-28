@@ -38,6 +38,29 @@ replace() { # name from-version to-version
     done
 }
 
+# Some fixed releases are ES modules or dropped an export the legacy engine's
+# CommonJS code still calls. Keep the genuine fixed package and put a small
+# CommonJS entry point in front of it. Only touches the exact version named.
+adapt() { # name version commonjs-source
+    name="$1"; version="$2"; source="$3"
+    find "$ROOT" -type d -name "$name" -path "*/node_modules/$name" \
+    | while IFS= read -r dir; do
+        [ -f "$dir/package.json" ] || continue
+        [ ! -f "$dir/compat.cjs" ] || continue
+        v=$(node -p "try{require('$dir/package.json').version}catch(e){''}" 2>/dev/null || echo '')
+        [ "$v" = "$version" ] || continue
+        printf '%s\n' "$source" > "$dir/compat.cjs"
+        node -e '
+            const fs = require("fs"), file = process.argv[1] + "/package.json";
+            const pkg = JSON.parse(fs.readFileSync(file, "utf8"));
+            pkg.main = "./compat.cjs";
+            pkg.exports = "./compat.cjs";
+            fs.writeFileSync(file, JSON.stringify(pkg, null, 2) + "\n");
+        ' "$dir"
+        echo "  adapted $name@$version for CommonJS consumers  ($dir)"
+    done
+}
+
 echo "Patching known-vulnerable packages under $ROOT"
 
 # The engine's bundled npm is replaced with a system-npm shim by the CLI
@@ -53,10 +76,12 @@ replace request 2.72.0 2.88.2
 # Direct drop-in security bumps (same API surface, verified by smoke tests).
 replace ajv 6.12.6 6.14.0
 replace bl 1.1.2 1.2.3
-replace body-parser 1.14.2 1.20.6
-replace body-parser 1.20.3 1.20.6
+replace body-parser 1.14.2 1.20.9
+replace body-parser 1.20.3 1.20.9
 replace debug 2.2.0 2.6.9
+replace decode-uri-component 0.2.2 0.5.1
 replace deep-extend 0.4.2 0.5.1
+replace domutils 1.5.1 4.1.2
 replace form-data 1.0.1 2.5.6
 replace form-data 2.3.3 2.5.6
 replace form-data 2.5.4 2.5.6
@@ -92,6 +117,7 @@ replace tough-cookie 2.2.2 4.1.3
 replace tough-cookie 2.5.0 4.1.3
 replace tunnel-agent 0.4.3 0.6.0
 replace urijs 1.18.0 1.19.11
+replace websocket-driver 0.7.5 0.8.3
 
 # Fixes inside the replacement trees themselves (npm 6's vintage deps and
 # the current global npm's lagging deps).
@@ -102,10 +128,33 @@ replace brace-expansion 5.0.7 5.0.9
 replace cross-spawn 5.1.0 6.0.6
 replace http-cache-semantics 3.8.1 4.1.1
 replace minimatch 3.1.2 3.1.4
-replace tar 4.4.19 7.5.21
-replace tar 7.5.19 7.5.21
+# tar 8 is a new API: swapping it into npm silences the scanner but breaks
+# `npm install` and `npm pack`. Stay on 7.x until npm itself ships tar 8.
+replace tar 4.4.19 7.5.24
+replace tar 7.5.19 7.5.24
+replace tar 7.5.22 7.5.24
 replace ip-address 10.2.0 10.3.1
 replace undici 6.27.0 6.28.0
+
+# Entries below this marker are maintained by scripts/propose-security-patches.js
+# (weekly "Security refresh" workflow). Move them up or edit them freely.
+# --- auto-patches ---
+
+# decode-uri-component 0.5 is ESM with only a default export.
+adapt decode-uri-component 0.5.1 \
+    'module.exports = require("./index.js").default;'
+
+# domutils 4 is ESM and no longer re-exports isTag, which css-select 1.x reads
+# from it. It also encodes entities when serializing, but the engine's parser
+# leaves them encoded, so that would turn &amp; into &amp;amp;.
+adapt domutils 4.1.2 \
+    'const d = require("./dist/index.js");
+const raw = (fn) => (node, options) => fn(node, Object.assign({ encodeEntities: false }, options));
+module.exports = Object.assign({}, d, {
+    isTag: require("domelementtype").isTag,
+    getInnerHTML: raw(d.getInnerHTML),
+    getOuterHTML: raw(d.getOuterHTML),
+});'
 
 # NOT patched (documented in .trivyignore):
 # - immutable 3.8.3: the engine's core data layer. immutable 4 breaks its
