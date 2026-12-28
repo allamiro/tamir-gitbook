@@ -559,7 +559,6 @@
     /* Steps */
     & > ol {
         padding: 0;
-        counter-reset: step;
         list-style: none;
     }
 
@@ -569,7 +568,6 @@
         margin: 0;
         padding: 1.4em 0 0.6em 4.6em;
         border-top: 1px solid var(--tg-border);
-        counter-increment: step;
     }
 
     & > ol > li::before {
@@ -581,7 +579,7 @@
         border-radius: 4px;
         background: var(--tg-accent);
         color: var(--tg-bg);
-        content: counter(step);
+        content: counter(list-item);
         font-family: var(--tg-heading-font);
         font-size: 1.9em;
         font-weight: 700;
