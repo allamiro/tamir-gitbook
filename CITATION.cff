@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using this metadata."
+type: software
+title: "tamir-gitbook: a maintained GitBook server image and command line interface"
+abstract: >-
+  A Docker image for serving GitBook documentation on current Node.js LTS,
+  with a maintained successor to the discontinued gitbook-cli and security
+  patches for the legacy GitBook 3.2.3 engine.
+authors:
+  - family-names: Suliman
+    given-names: Tamir
+repository-code: "https://github.com/allamiro/tamir-gitbook"
+license: Apache-2.0
+keywords:
+  - gitbook
+  - documentation
+  - docker
+  - nodejs
