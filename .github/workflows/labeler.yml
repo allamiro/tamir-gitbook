@@ -3,11 +3,12 @@ name: Label pull requests
 # Labels pull requests by the files they change (.github/labeler.yml) and by
 # their Conventional Commit title.
 #
-# pull_request_target gives forks' pull requests a token that can label. It is
-# safe here because nothing from the pull request is checked out or executed.
+# Uses pull_request, because GitHub blocks pull_request_target on public
+# repositories by default. Forks get a read-only token with it, so their pull
+# requests are skipped and labelled by hand.
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened, edited]
 
 permissions:
@@ -17,6 +18,7 @@ permissions:
 
 jobs:
   label:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
