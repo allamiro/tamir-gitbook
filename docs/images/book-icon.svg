@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="Open book with the letter T">
+  <rect width="256" height="256" rx="56" fill="#2458e6"/>
+  <path d="M34 78c0-5 4-9 9-9h170c5 0 9 4 9 9v112c0 5-4 9-9 9h-66c-8 0-14 3-19 9-5-6-11-9-19-9H43c-5 0-9-4-9-9z" fill="#1a3fa8"/>
+  <path d="M128 78c-14-14-36-22-72-22-4 0-8 4-8 8v110c0 4 4 8 8 8 34 0 57 6 72 18z" fill="#ffffff"/>
+  <path d="M128 78c14-14 36-22 72-22 4 0 8 4 8 8v110c0 4-4 8-8 8-34 0-57 6-72 18z" fill="#dfe8ff"/>
+  <path d="M74 90c23 1 41 7 54 18 13-11 31-17 54-18M128 108v58" fill="none" stroke="#2458e6" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
