@@ -7,19 +7,11 @@ name: Weekly security scan
 on:
   schedule:
     - cron: "0 6 * * 1"  # Every Monday at 06:00 UTC
-  workflow_run:
-    workflows: ["Build & Publish (Docker Hub + GHCR)"]
-    types: [completed]
-    branches: ["main"]
-  workflow_dispatch: {}
+  workflow_dispatch: {}  # also how docker-publish.yml starts it
 
 jobs:
   scan:
     name: Scan published image for CVEs
-    if: >-
-      github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event != 'pull_request')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
