@@ -85,6 +85,36 @@
       "name": "One Page",
       "for": "One long page for a small business",
       "link": ""
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "for": "A menu with prices, opening hours and a booking button",
+      "link": ""
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "for": "A company with services, projects and staff",
+      "link": ""
+    },
+    {
+      "id": "appointments",
+      "name": "Appointments",
+      "for": "Salons, clinics and others who work by appointment",
+      "link": ""
+    },
+    {
+      "id": "shop",
+      "name": "Shop",
+      "for": "Products with prices, each linked to your own payment page",
+      "link": ""
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "for": "A writer's books, readings and shops",
+      "link": ""
     }
   ]
 }
