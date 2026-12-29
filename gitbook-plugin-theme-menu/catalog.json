@@ -115,6 +115,42 @@
       "name": "Author",
       "for": "A writer's books, readings and shops",
       "link": ""
+    },
+    {
+      "id": "event",
+      "name": "Event",
+      "for": "A conference or festival with a timetable of talks",
+      "link": ""
+    },
+    {
+      "id": "course",
+      "name": "Course",
+      "for": "Lessons that remember what the reader has finished",
+      "link": ""
+    },
+    {
+      "id": "resume",
+      "name": "Résumé",
+      "for": "Your work history on one page, ready to print",
+      "link": ""
+    },
+    {
+      "id": "recipes",
+      "name": "Recipes",
+      "for": "Recipes by cooking time, with servings you can change",
+      "link": ""
+    },
+    {
+      "id": "city-guide",
+      "name": "City Guide",
+      "for": "Places to visit, numbered on your own map",
+      "link": ""
+    },
+    {
+      "id": "changelog",
+      "name": "Changelog",
+      "for": "Releases by date: added, changed, fixed and removed",
+      "link": ""
     }
   ]
 }
