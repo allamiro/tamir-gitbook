@@ -8,6 +8,7 @@ require(['gitbook', 'jquery'], function(gitbook, $) {
     var original = null; // the <link> of the theme set in book.json
     var preview = null;  // our own <link>, for the theme picked in the menu
     var picked = null;
+    var shown = { link: null, id: null }; // the preview that is on the page now
 
     function url(path) {
         return new URL(gitbook.state.basePath + '/' + path, location.href).href;
@@ -38,17 +39,30 @@ require(['gitbook', 'jquery'], function(gitbook, $) {
             })[0];
         }
 
-        if (preview) preview.remove();
-        preview = document.createElement('link');
-        preview.rel = 'stylesheet';
-        preview.href = url(theme.css);
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = url(theme.css);
+        link.className = 'theme-menu-preview';
         // Take the old theme away only when the new one is ready, so nothing flashes
-        preview.onload = function() {
+        link.onload = function() {
+            if (preview !== link) return link.remove(); // another theme was picked meanwhile
+            $('.theme-menu-preview').not(link).remove();
             if (original) original.disabled = true;
             extra.forEach(function(other) { if (other.off) other.off(); });
             if (theme.on) theme.on();
+            shown = { link: link, id: id };
         };
-        document.head.appendChild(preview);
+        // Without the new theme, the one on the page stays
+        link.onerror = function() {
+            link.remove();
+            if (preview !== link) return;
+            preview = shown.link;
+            picked = shown.id;
+            gitbook.storage.set(KEY, picked);
+            draw();
+        };
+        preview = link;
+        document.head.appendChild(link);
 
         picked = id;
         if (keep !== false) gitbook.storage.set(KEY, id);
