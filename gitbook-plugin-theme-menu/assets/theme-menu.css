@@ -1,0 +1,46 @@
+/* The theme list inside the reading settings menu. Colours come from the
+ * current theme, with plain fallbacks for the classic look. */
+.book-header .font-settings .dropdown-menu:has(.theme-menu) { width: 208px; }
+
+.book-header .dropdown-menu .theme-menu {
+    max-height: min(420px, 60vh);
+    padding: 8px;
+    border-top: 1px solid var(--tg-border, #ddd);
+    overflow-y: auto;
+}
+
+.theme-menu button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: var(--tg-text, #333);
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.3;
+    text-align: left;
+}
+
+.theme-menu button[aria-pressed="true"] { font-weight: 600; }
+.theme-menu button::before { flex: none; width: 14px; content: ""; }
+.theme-menu button[aria-pressed="true"]::before { content: "\2713"; }
+.theme-menu .theme-menu-keep,
+.theme-menu .theme-menu-unlock { justify-content: center; margin-top: 6px; border: 1px solid var(--tg-control, #888); font-weight: 600; }
+.theme-menu .theme-menu-keep::before,
+.theme-menu .theme-menu-unlock::before { content: none; }
+.theme-menu button:focus-visible { outline: 2px solid var(--tg-accent, #1a5fb4); outline-offset: -2px; }
+
+@media (hover: hover) {
+    .theme-menu button:hover { background: var(--tg-accent-soft, rgba(0, 0, 0, 0.06)); }
+}
+
+@media (pointer: coarse) {
+    .theme-menu button { min-height: 44px; }
+}
