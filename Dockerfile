@@ -62,6 +62,9 @@ RUN npm install --no-audit --no-fund && npm cache clean --force && \
 # book opts in through book.json — so nobody inherits someone else's footer.
 COPY gitbook-plugin-site-footer /gitbook/node_modules/gitbook-plugin-site-footer
 
+# The theme list in the reading settings menu. Also off until a book asks for it.
+COPY gitbook-plugin-theme-menu /gitbook/node_modules/gitbook-plugin-theme-menu
+
 # Copy the sample book only. Repository scaffolding (git metadata, CI
 # definitions, the CLI source, compose files) has no business in the served
 # book: `gitbook build` copies every file it finds into the generated site,

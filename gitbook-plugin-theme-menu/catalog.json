@@ -1,0 +1,90 @@
+{
+  "price": "$5",
+  "recover": "",
+  "themes": [
+    {
+      "id": "company-site",
+      "name": "Company Site",
+      "for": "A home page and documentation in one look",
+      "link": ""
+    },
+    {
+      "id": "knowledge-base",
+      "name": "Knowledge Base",
+      "for": "A help site that opens with search and an index",
+      "link": ""
+    },
+    {
+      "id": "product-docs",
+      "name": "Product Docs",
+      "for": "User guides in your own brand colour",
+      "link": ""
+    },
+    {
+      "id": "novel",
+      "name": "Novel",
+      "for": "Books, with chapter openings and large first letters",
+      "link": ""
+    },
+    {
+      "id": "illustrated-book",
+      "name": "Illustrated Book",
+      "for": "Picture books, with a cover and a picture for each chapter",
+      "link": ""
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "for": "A book on old paper with pages that turn",
+      "link": ""
+    },
+    {
+      "id": "newsletter",
+      "name": "Newsletter",
+      "for": "Letters with a sign-up form and an archive",
+      "link": ""
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "for": "A personal blog with your profile beside the posts",
+      "link": ""
+    },
+    {
+      "id": "news",
+      "name": "News",
+      "for": "A local paper with sections and headlines",
+      "link": ""
+    },
+    {
+      "id": "magazine",
+      "name": "Magazine",
+      "for": "Issues with a large cover and long stories",
+      "link": ""
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast",
+      "for": "Episodes with a player and pages for the hosts",
+      "link": ""
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "for": "Galleries of large photos on black",
+      "link": ""
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "for": "Projects of a studio or a designer",
+      "link": ""
+    },
+    {
+      "id": "one-page",
+      "name": "One Page",
+      "for": "One long page for a small business",
+      "link": ""
+    }
+  ]
+}

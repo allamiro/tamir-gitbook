@@ -62,6 +62,40 @@ default; the Sepia reading mode is its light version.
 
 ![Dracula theme: API documentation in purple, pink and green on a dark page](../docs/images/themes/dracula.png)
 
+## Try themes from the menu
+
+The `theme-menu` plugin lists the themes of your book in the `A` menu of your
+local preview, so you can try them on your own pages:
+
+```json
+{
+  "plugins": ["theme-menu"]
+}
+```
+
+Pick a theme, then press **Keep** to copy the line for `book.json`. The list
+shows every stylesheet in your book's `themes/` folder.
+
+It is part of the image and off by default. After an image update, refresh your
+plugins with `docker compose down -v && docker compose up -d`.
+
+Readers of your published site do not see the list. To let them choose between
+some themes, name those:
+
+```json
+{
+  "pluginsConfig": {
+    "theme-menu": { "readers": ["themes/handbook.css", "themes/dracula.css"] }
+  }
+}
+```
+
+The preview also shows **Unlock more themes**, a window with paid themes that
+are not part of this project's open-source edition. `"unlock": false` in the
+same settings removes it.
+
+Source: [`gitbook-plugin-theme-menu/`](../gitbook-plugin-theme-menu/).
+
 ## Callouts and labels
 
 Handbook, API Reference, Runbook and Dracula share a small set of labels. Put one at
