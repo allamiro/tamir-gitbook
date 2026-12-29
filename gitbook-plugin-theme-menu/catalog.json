@@ -151,6 +151,54 @@
       "name": "Changelog",
       "for": "Releases by date: added, changed, fixed and removed",
       "link": ""
+    },
+    {
+      "id": "software",
+      "name": "Software",
+      "for": "An app, with its features and prices by month or year",
+      "link": ""
+    },
+    {
+      "id": "property",
+      "name": "Property",
+      "for": "Homes to buy or rent, with a filter",
+      "link": ""
+    },
+    {
+      "id": "law-firm",
+      "name": "Law Firm",
+      "for": "Advisers, with problems in the client's own words",
+      "link": ""
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "for": "Trades people, with a slider between before and after",
+      "link": ""
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "for": "A week of classes, with coaches and prices",
+      "link": ""
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel",
+      "for": "Rooms, and a form that sends dates to your booking service",
+      "link": ""
+    },
+    {
+      "id": "charity",
+      "name": "Charity",
+      "for": "An appeal, stories and where the money goes",
+      "link": ""
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "for": "The plan of the day, a countdown and a reply form",
+      "link": ""
     }
   ]
 }
