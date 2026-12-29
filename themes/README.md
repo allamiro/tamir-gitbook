@@ -40,6 +40,7 @@ Other formats can have their own stylesheet if you generate them —
 | Handbook | `themes/handbook.css` | For company and team wikis: warm paper, brick red, large book-style titles, comfortable long reading |
 | API Reference | `themes/api-reference.css` | For developer docs: pine green, dense tables, dark code beside the text that explains it on wide screens |
 | Runbook | `themes/runbook.css` | For operations guides: dark, signal orange, large numbered steps, danger boxes that cannot be missed |
+| Dracula | `themes/dracula.css` | The well-known dark palette, for developer books. Sepia is its light version, Alucard |
 | Classic | *(remove the `styles` entry)* | The original GitBook 3.x look |
 
 ### Handbook
@@ -57,9 +58,13 @@ Other formats can have their own stylesheet if you generate them —
 One click on a command selects all of it, ready to copy. The theme is dark by
 default; the Sepia reading mode is its light version.
 
+### Dracula
+
+![Dracula theme: API documentation in purple, pink and green on a dark page](../docs/images/themes/dracula.png)
+
 ## Callouts and labels
 
-Handbook, API Reference and Runbook share a small set of labels. Put one at
+Handbook, API Reference, Runbook and Dracula share a small set of labels. Put one at
 the start of a quote to make a callout, or before a path to mark an API method:
 
 ```markdown
@@ -77,7 +82,7 @@ Keep some text between two callouts, because Markdown joins neighbouring
 quotes into one. To colour one word of a page title, write
 `# Welcome to *Harbour* Street`.
 
-These three themes need a browser from 2024 or later (Chrome or Edge 120,
+These four themes need a browser from 2024 or later (Chrome or Edge 120,
 Safari 17.2, Firefox 121).
 
 ## Changing the accent colour
@@ -93,7 +98,7 @@ sidebar item, code chips, the footer:
 }
 ```
 
-Handbook, API Reference and Runbook work out `--tg-accent-soft` for you, so
+Handbook, API Reference, Runbook and Dracula work out `--tg-accent-soft` for you, so
 there it is one line. They also hold a palette for the Sepia and Night reading
 modes, just below the first one; change the accent there too.
 

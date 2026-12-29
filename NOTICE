@@ -28,6 +28,11 @@ This product includes software originally developed by GitBook
    scripts/patch-vulnerable-deps.sh. Those packages remain under their own
    respective licenses.
 
+3. themes/dracula.css
+   Uses the colours of the Dracula Theme specification
+   (https://draculatheme.com/spec), Copyright (c) Dracula Theme, licensed
+   under the MIT License. A few are lighter or darker here to stay readable.
+
 Trademarks: "GitBook" is a trademark of GitBook. This project is an
 independent, unaffiliated continuation of the discontinued open-source
 command line interface and is not endorsed by or associated with GitBook.

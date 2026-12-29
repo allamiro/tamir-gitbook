@@ -1,0 +1,594 @@
+/* Theme: Dracula — the well-known dark palette, for developer books.
+ * Colours from the Dracula Theme specification (https://draculatheme.com/spec),
+ * MIT License, (c) Dracula Theme. Comments and red are a little lighter here so
+ * that small text stays readable. The Sepia reading mode is Alucard, the
+ * official light version, and Night uses the darker Dracula background.
+ * Selected via book.json:  "styles": { "website": "themes/dracula.css" }
+ */
+
+:root {
+    color-scheme: dark;
+    --tg-accent: #bd93f9;
+    --tg-link: #8be9fd;
+    --tg-title: #bd93f9;
+    --tg-mark: #ff79c6;
+    --tg-code-ink: #50fa7b;
+    --tg-bg: #282a36;
+    --tg-sidebar-bg: #21222c;
+    --tg-panel: #343746;
+    --tg-border: #44475a;
+    --tg-control: #7382b5;
+    --tg-text: #f8f8f2;
+    --tg-muted: #b4bcd8;
+    --tg-code-chip: #343746;
+    --tg-code-bg: #21222c;
+    --tg-code-text: #f8f8f2;
+    --tg-code-comment: #8f9cc9;
+    --tg-code-keyword: #ff79c6;
+    --tg-code-string: #f1fa8c;
+    --tg-code-number: #bd93f9;
+    --tg-code-name: #8be9fd;
+    --tg-code-func: #50fa7b;
+    --tg-code-param: #ffb86c;
+    --tg-info: #8be9fd;
+    --tg-tip: #50fa7b;
+    --tg-warning: #ffb86c;
+    --tg-danger: #ff9696;
+    --tg-radius: 6px;
+    --tg-button-radius: 6px;
+    --tg-width: 780px;
+    --tg-size: 16px;
+    --tg-leading: 1.65;
+    --tg-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --tg-heading-font: var(--tg-font);
+    --tg-heading-weight: 700;
+    --tg-mono: "Fira Code", "JetBrains Mono", "Cascadia Code", ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Reading modes, picked by the reader with the A button in the toolbar */
+.book.color-theme-1 {
+    color-scheme: light;
+    --tg-accent: #644ac9;
+    --tg-link: #036a96;
+    --tg-title: #644ac9;
+    --tg-mark: #a3144d;
+    --tg-code-ink: #14710a;
+    --tg-bg: #fffbeb;
+    --tg-sidebar-bg: #f5f1df;
+    --tg-panel: #fffdf5;
+    --tg-border: #dedccf;
+    --tg-control: #8b856a;
+    --tg-text: #1f1f1f;
+    --tg-muted: #605b43;
+    --tg-code-chip: #efeddc;
+    --tg-code-bg: #f7f3e2;
+    --tg-code-text: #1f1f1f;
+    --tg-code-comment: #6c664b;
+    --tg-code-keyword: #a3144d;
+    --tg-code-string: #776312;
+    --tg-code-number: #644ac9;
+    --tg-code-name: #036a96;
+    --tg-code-func: #14710a;
+    --tg-code-param: #a34d14;
+    --tg-info: #025b81;
+    --tg-tip: #0f6207;
+    --tg-warning: #8f4311;
+    --tg-danger: #a32a1e;
+}
+
+.book.color-theme-2 {
+    color-scheme: dark;
+    --tg-accent: #bd93f9;
+    --tg-link: #8be9fd;
+    --tg-title: #bd93f9;
+    --tg-mark: #ff79c6;
+    --tg-code-ink: #50fa7b;
+    --tg-bg: #191a21;
+    --tg-sidebar-bg: #121319;
+    --tg-panel: #282a36;
+    --tg-border: #343746;
+    --tg-control: #6b79ab;
+    --tg-text: #e9e9e4;
+    --tg-muted: #a4accb;
+    --tg-code-chip: #282a36;
+    --tg-code-bg: #101117;
+    --tg-code-text: #f8f8f2;
+    --tg-code-comment: #8794c2;
+    --tg-code-keyword: #ff79c6;
+    --tg-code-string: #f1fa8c;
+    --tg-code-number: #bd93f9;
+    --tg-code-name: #8be9fd;
+    --tg-code-func: #50fa7b;
+    --tg-code-param: #ffb86c;
+    --tg-info: #8be9fd;
+    --tg-tip: #50fa7b;
+    --tg-warning: #ffb86c;
+    --tg-danger: #ff7b7b;
+}
+
+/* Worked out from the palette, so changing the accent changes these too */
+.book {
+    --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 11%, transparent);
+    --tg-scale: 1;
+}
+
+/* The reader's text size buttons */
+.book.font-size-0 { --tg-scale: 0.75; }
+.book.font-size-1 { --tg-scale: 0.875; }
+.book.font-size-3 { --tg-scale: 1.375; }
+.book.font-size-4 { --tg-scale: 2; }
+
+/* The reader's Serif button */
+.book.font-family-0 { --tg-font: Georgia, "Times New Roman", serif; }
+
+.book.book,
+.book.book .book-header,
+.book.book .book-summary {
+    font-family: var(--tg-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.book.book .book-body {
+    background: var(--tg-bg);
+    color: var(--tg-text);
+}
+
+/* ---- Sidebar ---- */
+
+.book.book .book-summary {
+    background: var(--tg-sidebar-bg);
+    border-right: 1px solid var(--tg-border);
+    color: var(--tg-muted);
+
+    & ul.summary {
+        padding: 4px 10px 32px;
+
+        & li a,
+        & li span {
+            margin: 1px 0;
+            padding: 8px 12px 8px 30px;
+            border-radius: var(--tg-radius);
+            background: transparent;
+            color: var(--tg-muted);
+            font-weight: 400;
+            line-height: 1.4;
+            white-space: normal;
+        }
+
+        @media (hover: hover) {
+            & li a:hover {
+                background: var(--tg-accent-soft);
+                color: var(--tg-text);
+                text-decoration: none;
+            }
+        }
+
+        & li.active > a {
+            background: var(--tg-accent-soft);
+            color: var(--tg-accent);
+            font-weight: 600;
+        }
+
+        & li b { font-weight: inherit; }
+        & li ul { padding-left: 14px; }
+
+        & li.header {
+            padding: 24px 12px 6px;
+            color: var(--tg-text);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        & li.divider {
+            margin: 16px 12px;
+            background: var(--tg-border);
+        }
+    }
+
+    & .exc-trigger { top: 11px; }
+}
+
+.book.book #book-search-input {
+    margin: 0 0 4px;
+    padding: 14px 10px 8px;
+    border: 0;
+    background: transparent;
+
+    & input {
+        padding: 8px 12px;
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-radius);
+        background: var(--tg-bg);
+        color: var(--tg-text);
+        font: inherit;
+    }
+
+    & input::placeholder { color: var(--tg-muted); opacity: 1; }
+}
+
+/* ---- Toolbar ---- */
+
+.book.book .book-header {
+    color: var(--tg-muted);
+
+    & .btn,
+    & h1 { color: var(--tg-muted); }
+
+    @media (hover: hover) {
+        & .btn:hover { color: var(--tg-text); }
+    }
+
+    & .dropdown-menu {
+        border: 1px solid var(--tg-border);
+        border-radius: 8px;
+        background: var(--tg-panel);
+
+        & .buttons { border-color: var(--tg-border); }
+        & .button { color: var(--tg-muted); }
+        @media (hover: hover) {
+            & .button:hover { color: var(--tg-text); }
+        }
+        & .dropdown-caret .caret-inner { border-bottom-color: var(--tg-panel); }
+    }
+}
+
+/* ---- Page ---- */
+
+.book.book .book-body .page-wrapper .page-inner {
+    max-width: var(--tg-width);
+    padding: 24px 20px 48px;
+}
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    overflow: visible;
+    background: transparent;
+    color: var(--tg-text);
+    font-family: var(--tg-font);
+    font-size: calc(var(--tg-size) * var(--tg-scale));
+    line-height: var(--tg-leading);
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+        margin: 1.8em 0 0.6em;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-weight: var(--tg-heading-weight);
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    & h1 { font-size: 2.5em; line-height: 1.08; }
+    & h2 { font-size: 1.6em; }
+    & h3 { font-size: 1.25em; }
+    & :is(h4, h5, h6) { font-size: 1em; }
+    & h6 { color: var(--tg-muted); }
+
+    /* "# Welcome to *Harbour* Street" colours one word of a page title */
+    & h1 em { color: var(--tg-accent); font-style: normal; }
+
+    & :is(p, ul, ol, table, pre, blockquote) { margin: 0 0 1.1em; }
+    & li > :is(ul, ol) { margin: 0.25em 0; }
+    & li { margin: 0.25em 0; }
+    & li::marker { color: var(--tg-muted); }
+    & p { text-wrap: pretty; }
+
+    & a {
+        color: var(--tg-accent);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+    }
+
+    @media (hover: hover) {
+        & a:hover { text-decoration-thickness: 2px; }
+    }
+
+    & hr {
+        height: 1px;
+        margin: 2.5em 0;
+        background: var(--tg-border);
+    }
+
+    & img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--tg-radius);
+    }
+
+    & kbd {
+        padding: 0.1em 0.45em;
+        border: 1px solid var(--tg-control);
+        border-radius: 4px;
+        background: var(--tg-panel);
+        font-family: var(--tg-mono);
+        font-size: 0.85em;
+    }
+
+    /* Code */
+    & code {
+        padding: 0.12em 0.35em;
+        border-radius: 4px;
+        background: var(--tg-code-chip);
+        color: var(--tg-text);
+        font-family: var(--tg-mono);
+        font-size: 0.88em;
+        overflow-wrap: anywhere;
+    }
+
+    & code::before,
+    & code::after { content: none; }
+
+    & pre {
+        padding: 1em 1.15em;
+        border-radius: var(--tg-radius);
+        background: var(--tg-code-bg);
+        color: var(--tg-code-text);
+        line-height: 1.6;
+        overflow: auto;
+    }
+
+    & pre > code {
+        padding: 0;
+        background: none;
+        color: inherit;
+        overflow-wrap: normal;
+    }
+
+    & :is(.hljs-comment, .hljs-quote) { color: var(--tg-code-comment); }
+    & :is(.hljs-keyword, .hljs-selector-tag, .hljs-section, .hljs-doctag) { color: var(--tg-code-keyword); }
+    & :is(.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-bullet, .hljs-addition) { color: var(--tg-code-string); }
+    & :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-builtin-name, .hljs-type, .hljs-params, .hljs-meta, .hljs-link) { color: var(--tg-code-number); }
+    & :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name, .hljs-tag, .hljs-variable, .hljs-template-variable, .hljs-selector-id, .hljs-selector-class, .hljs-deletion) { color: var(--tg-code-name); }
+
+    /* Tables */
+    & table { font-variant-numeric: lining-nums tabular-nums; }
+
+    & table :is(tr, tr:nth-child(2n)) {
+        border: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    & table :is(th, td) {
+        padding: 0.6em 0.9em;
+        border: 0;
+        border-bottom: 1px solid var(--tg-border);
+        vertical-align: top;
+    }
+
+    & table th { font-weight: 600; text-align: left; }
+
+    /* Labels: <b class="tg-get">GET</b>, <b class="tg-warning">Warning</b> */
+    & :is(.tg-get, .tg-note),
+    & blockquote:has(> p:first-child > .tg-note) { --tg-label: var(--tg-info); }
+    & :is(.tg-post, .tg-tip),
+    & blockquote:has(> p:first-child > .tg-tip) { --tg-label: var(--tg-tip); }
+    & :is(.tg-put, .tg-warning),
+    & blockquote:has(> p:first-child > .tg-warning) { --tg-label: var(--tg-warning); }
+    & :is(.tg-delete, .tg-danger),
+    & blockquote:has(> p:first-child > .tg-danger) { --tg-label: var(--tg-danger); }
+
+    & b[class^="tg-"] {
+        display: inline-block;
+        padding: 0.2em 0.55em;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--tg-label) 13%, transparent);
+        color: var(--tg-label);
+        font-size: 0.8em;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    & b:is(.tg-get, .tg-post, .tg-put, .tg-delete) { font-family: var(--tg-mono); }
+    & :is(h1, h2, h3) b[class^="tg-"] { font-size: 0.62em; vertical-align: 0.18em; }
+
+    /* A quote. With a label at the start it becomes a callout. */
+    & blockquote {
+        padding: 0 0 0 1.5em;
+        border: 0;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 1.15em;
+    }
+
+    & blockquote > :last-child { margin-bottom: 0; }
+
+    & blockquote:has(> p:first-child > b[class^="tg-"]) {
+        padding: 1em 1.2em;
+        border-radius: var(--tg-radius);
+        background: color-mix(in srgb, var(--tg-label) 9%, var(--tg-bg));
+        font-family: inherit;
+        font-size: 1em;
+    }
+
+    & blockquote > p:first-child > b[class^="tg-"]:first-child { margin-right: 0.4em; }
+
+    /* Footnotes */
+    & sup { font-size: 0.72em; line-height: 0; }
+
+    & blockquote[id^="fn_"] {
+        margin-top: 2em;
+        padding: 0;
+        color: var(--tg-muted);
+        font-family: inherit;
+        font-size: 0.88em;
+    }
+
+    & .site-footer { color: var(--tg-muted); }
+    & .site-footer-heart { color: var(--tg-danger); }
+}
+
+/* ---- Search results ---- */
+
+.book.book #book-search-results .search-results {
+    color: var(--tg-text);
+
+    & .search-results-title {
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 24px;
+        font-weight: var(--tg-heading-weight);
+        opacity: 1;
+        text-align: left;
+        text-transform: none;
+    }
+
+    & .has-results .search-results-item {
+        color: var(--tg-text);
+
+        & a { color: var(--tg-accent); }
+        & p em { background: color-mix(in srgb, var(--tg-warning) 30%, transparent); color: inherit; }
+    }
+}
+
+/* ---- Previous, next and back to top ---- */
+
+.book.book .book-body .navigation {
+    color: var(--tg-muted);
+
+    @media (hover: hover) {
+        &:hover { color: var(--tg-accent); }
+    }
+}
+
+.book.book .back-to-top {
+    right: 24px;
+    bottom: 136px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--tg-control);
+    border-radius: var(--tg-button-radius);
+    background: var(--tg-panel);
+
+    & i {
+        position: static;
+        display: block;
+        color: var(--tg-muted);
+        font-size: 18px;
+        line-height: 42px;
+        text-align: center;
+    }
+
+    @media (hover: hover) {
+        &:hover i { color: var(--tg-accent); }
+    }
+}
+
+/* Wide screens: two buttons in the right margin, clear of the text */
+@media (min-width: 1241px) {
+    .book.book .book-body .page-wrapper .page-inner {
+        max-width: calc(var(--tg-width) + 176px);
+        padding-right: 88px;
+        padding-left: 88px;
+    }
+
+    .book.book .book-body .navigation {
+        top: auto;
+        right: 24px;
+        left: auto;
+        width: 44px;
+        min-width: 0;
+        height: 44px;
+        margin: 0 !important; /* GitBook's script sets an inline margin */
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-button-radius);
+        background: var(--tg-panel);
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .book.book .book-body .navigation-next { bottom: 24px; }
+    .book.book .book-body .navigation-prev { bottom: 76px; }
+}
+
+/* Narrow screens: full-width links that name the page they open */
+@media (max-width: 1240px) {
+    .book.book .book-body .navigation {
+        box-sizing: border-box;
+        padding: 18px 20px 28px;
+        border-top: 1px solid var(--tg-border);
+        color: var(--tg-text);
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: left;
+
+        &::after { content: attr(aria-label); }
+        & i { display: none; }
+    }
+
+    .book.book .book-body .navigation-next { text-align: right; }
+
+    .book.book .back-to-top { bottom: 104px; }
+}
+
+/* Wide tables scroll inside their own box, never the page */
+@media (max-width: 900px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        & td { min-width: 7em; }
+    }
+}
+
+@media (max-width: 600px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & h1 { font-size: 2em; }
+        & h2 { font-size: 1.45em; }
+    }
+}
+
+/* ---- Keyboard focus ---- */
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal :is(a, pre):focus-visible,
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book #book-search-input input:focus-visible,
+.book.book .book-header .btn:focus-visible,
+.book.book .book-header .button:focus-visible,
+.book.book .navigation:focus-visible,
+.book.book a:focus-visible {
+    outline: 2px solid var(--tg-accent);
+    outline-offset: 2px;
+}
+
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book .navigation:focus-visible { outline-offset: -2px; }
+
+/* ---- Dracula ---- */
+
+.book.book .book-header { border-bottom: 1px solid var(--tg-border); }
+
+/* The open page is marked like the current line in an editor */
+.book.book .book-summary ul.summary li.active > a {
+    background: var(--tg-panel);
+    box-shadow: inset 3px 0 0 var(--tg-mark);
+    color: var(--tg-text);
+}
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    & h1 { font-size: 2.4em; letter-spacing: -0.02em; }
+    & h1 em { color: var(--tg-mark); }
+    & :is(h2, h3) { color: var(--tg-title); }
+    & h2 { letter-spacing: -0.012em; }
+
+    & a { color: var(--tg-link); }
+    & :not(pre) > code { color: var(--tg-code-ink); }
+    & a > code { color: inherit; }
+
+    & pre { border: 1px solid var(--tg-border); }
+    & blockquote:not(:has(b[class^="tg-"]), [id^="fn_"]) { border-left: 3px solid var(--tg-mark); }
+    & table th { border-bottom-color: var(--tg-control); color: var(--tg-title); }
+
+    /* The rest of the Dracula syntax rules */
+    & .hljs-comment { font-style: italic; }
+    & :is(.hljs-title, .hljs-section) { color: var(--tg-code-func); }
+    & :is(.hljs-built_in, .hljs-builtin-name, .hljs-type, .hljs-class .hljs-title) { color: var(--tg-code-name); }
+    & :is(.hljs-tag, .hljs-name) { color: var(--tg-code-keyword); }
+    & .hljs-params { color: var(--tg-code-param); font-style: italic; }
+    & :is(.hljs-variable, .hljs-template-variable) { color: var(--tg-code-text); }
+}
+
+.book.book #book-search-results .search-results .search-results-item a { color: var(--tg-link); }
