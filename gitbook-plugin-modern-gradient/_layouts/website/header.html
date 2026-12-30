@@ -13,12 +13,12 @@
 
     <button type="button" class="mg-icon-btn mg-js-only" id="mg-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="mg-sidebar"><i class="mg-i" data-mg-icon="menu"></i></button>
 
-    <a class="mg-brand" href="{{ "/"|resolveFile }}">
+    <a class="mg-brand" href="{{ "/"|resolveFile }}" aria-label="{{ config.title|d("GitBook", true)|e }}{% if mgConfig.subtitle %}, {{ mgConfig.subtitle|e }}{% endif %}">
         <span class="mg-logo"><i class="mg-i" data-mg-icon="book"></i></span>
         <span class="mg-brand-text">{{ config.title|d("GitBook", true)|e }}{% if mgConfig.subtitle %}<small>{{ mgConfig.subtitle|e }}</small>{% endif %}</span>
     </a>
 
-    <button type="button" class="mg-search-btn mg-js-only" data-mg-search aria-label="Search documentation (Ctrl K)"><i class="mg-i" data-mg-icon="search"></i><span>Search docs, commands…</span><kbd>Ctrl K</kbd></button>
+    <button type="button" class="mg-search-btn mg-js-only" data-mg-search aria-label="Search docs, commands… (Ctrl K)"><i class="mg-i" data-mg-icon="search"></i><span>Search docs, commands…</span><kbd>Ctrl K</kbd></button>
 
     <div class="mg-header-actions">
         <button type="button" class="mg-icon-btn mg-js-only" id="mg-focus" aria-pressed="false" aria-label="Distraction-free reading" title="Distraction-free reading"><i class="mg-i" data-mg-icon="focus"></i></button>

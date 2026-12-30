@@ -122,7 +122,7 @@ test.describe('header', () => {
         await page.goto('./');
         await expect(page.locator('.mg-header i[data-mg-icon]')).toHaveCount(0);
         await expect(page.locator('.mg-logo svg')).toHaveCount(1);
-        await expect(page.locator('[data-mg-search]')).toBeVisible();
+        await expect(page.locator('.mg-header [data-mg-search]')).toBeVisible();
         await expect(page.locator('#mg-focus')).toBeVisible();
         await expect(page.locator('.mg-brand')).toContainText('Modern Gradient Fixture');
         await expect(page.locator('.mg-brand small')).toHaveText('Theme test book');
@@ -140,7 +140,7 @@ test.describe('header', () => {
             await expect(page.locator('.markdown-section h1')).toBeVisible();
             await expect(page.locator('.markdown-section pre').first()).toBeVisible();
             await expect(page.locator('#mg-mode')).toBeHidden();
-            await expect(page.locator('[data-mg-search]')).toBeHidden();
+            await expect(page.locator('.mg-header [data-mg-search]')).toBeHidden();
             await expect(page.locator('.mg-brand')).toBeVisible();
         });
     });

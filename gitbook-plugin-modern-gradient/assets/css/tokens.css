@@ -42,7 +42,7 @@
     --tg-code-bg: #f6f7fb;
     --tg-code-head: #eef0f7;
     --tg-code-text: #1f2437;
-    --tg-code-line: rgba(99, 102, 241, 0.09);
+    --tg-code-line: rgba(99, 102, 241, 0.05);
     --tg-code-line-bar: #6366f1;
     --tg-code-num: #626979;
     --tg-inline-code-bg: #eef0fa;
@@ -51,7 +51,7 @@
     /* syntax */
     --sx-kw: #7c3aed;
     --sx-str: #0f7b4d;
-    --sx-num: #b45309;
+    --sx-num: #a84e08;
     --sx-com: #5f6675;
     --sx-key: #1d4ed8;
     --sx-fn: #0e7490;
@@ -74,7 +74,7 @@
     --tg-radius: 10px;
     --tg-radius-sm: 7px;
     --tg-radius-lg: 14px;
-    --tg-font: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --tg-font: "Inter", -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
     --tg-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --tg-fs: 16px;
     --tg-lh: 1.72;

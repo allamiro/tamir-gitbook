@@ -66,7 +66,7 @@ test.describe('in-app navigation', () => {
         // and so does a heading anchor
         await page.locator('#tabs .mg-anchor').click();
         expect(await page.evaluate(() => navigator.clipboard.readText()))
-            .toBe('http://127.0.0.1:4317/docs/components.html#tabs');
+            .toBe(new URL('/docs/components.html#tabs', page.url()).href);
         await page.waitForTimeout(300);
         expect(await page.evaluate(() => window.__mgToasts)).toEqual(['Code copied to the clipboard', 'Link copied']);
         expect(errors).toEqual([]);
@@ -87,10 +87,14 @@ test.describe('in-app navigation', () => {
 });
 
 test.describe('previous / next cards', () => {
-    test('the first page has only Next, the last only Previous', async ({ page }) => {
+    test('the home page has none, the second page both, the last only Previous', async ({ page }) => {
         await page.goto('./');
-        await expect(page.locator('.mg-pager .mg-prev')).toHaveCount(0);
-        await expect(page.locator('.mg-pager .mg-next .mg-pager-title')).toHaveText('Getting started');
+        await expect(page.locator('.mg-home-lead')).toHaveCount(1);
+        await expect(page.locator('.mg-pager')).toHaveCount(0);
+
+        await page.goto('getting-started.html');
+        await expect(page.locator('.mg-pager .mg-prev .mg-pager-title')).toHaveText('Introduction');
+        await expect(page.locator('.mg-pager .mg-next .mg-pager-title')).toHaveText('Code blocks');
 
         await page.goto('guides/no-headings.html');
         await expect(page.locator('.mg-pager .mg-next')).toHaveCount(0);

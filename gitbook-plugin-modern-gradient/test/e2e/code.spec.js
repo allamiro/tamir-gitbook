@@ -31,6 +31,20 @@ test.describe('code blocks', () => {
         expect(errors).toEqual([]);
     });
 
+    // The fixture lists the highlight plugin after this one
+    test('the code colours are the theme\'s, whatever the plugin order', async ({ page }) => {
+        await page.goto(PAGE);
+        const [actual, wanted] = await figure(page, 0).locator('.hljs-string').first().evaluate((el) => {
+            const probe = document.createElement('i');
+            probe.style.color = 'var(--sx-str)';
+            el.parentNode.appendChild(probe);
+            const colours = [getComputedStyle(el).color, getComputedStyle(probe).color];
+            probe.remove();
+            return colours;
+        });
+        expect(actual).toBe(wanted);
+    });
+
     test('line numbers and highlighted lines follow the code options', async ({ page }) => {
         await page.goto(PAGE);
         const json = figure(page, 0);

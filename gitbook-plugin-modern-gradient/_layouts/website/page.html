@@ -2,7 +2,8 @@
 
 {% block head %}
     {### Runs before the body is parsed, so the first paint already has the
-        reader's mode and the variant classes (no light flash in dark mode).
+        reader's mode, sidebar width and the variant classes (no light
+        flash in dark mode, no jump).
         Storage key and values match MG.store in assets/js/mg-core.js. ###}
     {%- set mgConfig = config.pluginsConfig['modern-gradient'] or {} %}
     <script>
@@ -13,6 +14,10 @@
             mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         }
         root.setAttribute('data-tg-mode', mode);
+        try {
+            var width = parseInt(window.localStorage.getItem('mg-sidebar-w'), 10);
+            if (width >= 220 && width <= 420) root.style.setProperty('--tg-sidebar-w', width + 'px');
+        } catch (e) {}
         root.className = (root.className ? root.className + ' ' : '') + {{ ('mg ' + (mgConfig.variantClasses or ''))|trim|dump|safe }};
     })(document.documentElement);
     </script>

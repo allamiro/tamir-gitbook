@@ -1,5 +1,6 @@
 ---
 difficulty: beginner
+icon: layers
 ---
 # Guides
 

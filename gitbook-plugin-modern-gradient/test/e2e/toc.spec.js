@@ -66,6 +66,22 @@ test.describe('table of contents', () => {
         await expect(page.locator('#fourth-section')).toBeFocused();
     });
 
+    test('a section too close to the end to reach the top is still marked', async ({ page }) => {
+        await page.setViewportSize({ width: 1440, height: 1000 });
+        await page.goto('components.html');
+        const last = tocLinks(page).last();
+        await last.click();
+        await expect(page.locator('#details')).toBeInViewport();
+        await page.waitForTimeout(800); // the smooth scroll and its observer calls
+        await expect(last).toHaveClass(/active/);
+        await expect(toc(page).locator('a.active')).toHaveCount(1);
+
+        // scrolling on hands the mark back to the reading position
+        await page.mouse.move(700, 500);
+        await page.mouse.wheel(0, -4000);
+        await expect(tocLinks(page).first()).toHaveClass(/active/);
+    });
+
     test('duplicate headings get distinct targets that scroll to different places', async ({ page }) => {
         await page.goto(DUPES);
         const ids = await page.locator('.markdown-section h2, .markdown-section h3')
@@ -88,6 +104,32 @@ test.describe('table of contents', () => {
     test('a link to a renamed duplicate opens at that heading', async ({ page }) => {
         await page.goto(DUPES + '#setup-1');
         await expect.poll(() => atTop(page.locator('#setup-1'))).toBe(true);
+    });
+
+    test.describe('when the fonts arrive after the page', () => {
+        const slowFonts = (page) => page.route('**/*.woff2', async (route) => {
+            await new Promise((resolve) => setTimeout(resolve, 700));
+            await route.continue();
+        });
+        const fontsIn = (page) => page.evaluate(() => document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 100))));
+
+        for (const id of ['setup-1', 'options']) {
+            test('#' + id + ' still opens at its heading', async ({ page }) => {
+                await slowFonts(page);
+                await page.goto(DUPES + '#' + id);
+                await fontsIn(page);
+                expect(await atTop(page.locator('#' + id))).toBe(true);
+            });
+        }
+
+        test('a reader who has already scrolled is left alone', async ({ page }) => {
+            await slowFonts(page);
+            await page.goto(DUPES + '#setup-1');
+            await page.mouse.move(700, 500);
+            await page.mouse.wheel(0, -600);
+            await fontsIn(page);
+            expect(await top(page.locator('#setup-1'))).toBeGreaterThan(300);
+        });
     });
 
     test('pages with fewer than two headings show no TOC', async ({ page }) => {
@@ -131,7 +173,7 @@ test.describe('heading anchors', () => {
         await expect(anchor).toHaveCSS('opacity', '1');
         await anchor.click();
         expect(await page.evaluate(() => navigator.clipboard.readText()))
-            .toBe('http://127.0.0.1:4317/docs/guides/long-page.html#second-section');
+            .toBe(new URL('/docs/guides/long-page.html#second-section', page.url()).href);
         await expect(page.locator('.mg-toast')).toHaveText('Link copied');
         await expect(page.locator('.mg-toast')).toHaveClass(/\bmg-show\b/);
     });
@@ -155,7 +197,7 @@ test.describe('article chrome', () => {
 
         await page.locator('.mg-crumbs a', { hasText: 'Home' }).click();
         await expect(page).toHaveURL(/\/docs\/$/);
-        await expect(page.locator('.markdown-section h1')).toHaveText('Theme fixture');
+        await expect(page.locator('.markdown-section h1')).toHaveText('Theme fixture for every part');
     });
 
     test('reading progress follows the scroll position', async ({ page }) => {

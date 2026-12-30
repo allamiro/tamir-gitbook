@@ -86,6 +86,10 @@
                     panel.id = id + '-panel';
                     tab.setAttribute('aria-controls', panel.id);
                     panel.setAttribute('aria-labelledby', id);
+                    // Text-only panels are a Tab stop of their own
+                    if (!panel.querySelector('a[href], button, input, summary, [tabindex]')) {
+                        panel.setAttribute('tabindex', '0');
+                    }
                 }
             });
             var saved = MG.store.get('tab:' + group.getAttribute('data-sync'), null);
@@ -247,7 +251,7 @@
         var out = [];
         for (var i = 0; i < all.length; i++) {
             // Hidden tab panels and closed <details> cannot be scrolled to
-            if (all[i].closest('.mg-tabpanel, details')) continue;
+            if (all[i].closest('.mg-tabpanel, details, .mg-home-lead')) continue;
             if (all[i].id) out.push(all[i]);
         }
         return out;
@@ -324,9 +328,22 @@
     // viewport (the first heading before any has been reached)
     var SPY_LINE = 0.3;
 
+    // The heading a contents link was followed to. Sections near the end of
+    // the page cannot scroll up to the line; theirs stays marked until
+    // the reader scrolls on.
+    var aimed = null;
+
+    ['wheel', 'touchmove', 'keydown', 'mousedown'].forEach(function(name) {
+        document.addEventListener(name, function() { aimed = null; }, true);
+    });
+
     function updateActive(toc, headings) {
         var line = window.innerHeight * SPY_LINE;
         var active = headings[0];
+        if (aimed && headings.indexOf(aimed) !== -1) {
+            setActive(toc, aimed.id);
+            return;
+        }
         for (var i = 0; i < headings.length; i++) {
             if (headings[i].getBoundingClientRect().top <= line + 1) active = headings[i];
             else break;
@@ -365,6 +382,7 @@
             var url = pageURL() + '#' + h.id;
             // Same shape as theme-default's history entries, so Back works
             if (window.history && window.history.pushState) window.history.pushState({ path: url }, '', url);
+            aimed = h;
             scrollToHeading(h);
             setActive(toc, h.id);
             return;
@@ -400,35 +418,63 @@
         var renamed = dedupeIds(section);
         var anchored = section.querySelectorAll('h2, h3');
         for (var i = 0; i < anchored.length; i++) {
-            if (anchored[i].id) addAnchor(anchored[i]);
+            // Not in the home layout's cards: those are links themselves
+            if (anchored[i].id && !anchored[i].closest('.mg-home-lead')) addAnchor(anchored[i]);
         }
 
         var toc = root.querySelector('.mg-toc');
         if (toc) {
             toc.innerHTML = '';
             var headings = tocHeadings(section);
-            if (headings.length >= 2) {
+            if (headings.length >= 2 && !section.querySelector('.mg-home-lead')) {
                 buildToc(toc, headings);
                 updateActive(toc, headings);
                 startSpy(toc, headings);
             }
         }
 
-        // A link to a renamed duplicate ("#setup-1") could not be followed
-        // before the id existed
+        openAtHash(renamed);
+    }
+
+    // The browser follows "#heading" itself, with two exceptions. A renamed
+    // duplicate ("#setup-1") did not exist yet when it looked. And on a first
+    // load the web fonts can arrive after the jump, which changes the height
+    // of the text above and leaves the heading under the header.
+    function openAtHash(renamed) {
         var hash = window.location.hash.slice(1);
         try {
             hash = decodeURIComponent(hash);
         } catch (e) { /* keep it as is */ }
-        if (hash && renamed[hash]) {
-            var target = document.getElementById(hash);
-            var go = function() {
-                target.scrollIntoView({ block: 'start' });
-            };
-            // On a first load, after fonts and theme-default's start-up
-            if (target && document.readyState === 'complete') window.setTimeout(go, 0);
-            else if (target) window.addEventListener('load', function() { window.setTimeout(go, 0); });
+        var target = hash && document.getElementById(hash);
+        if (!target) return;
+
+        function go() {
+            target.scrollIntoView({ block: 'start' });
         }
+        if (document.readyState === 'complete') {
+            if (renamed[hash]) window.setTimeout(go, 0);
+            return;
+        }
+
+        // Never pull back a reader who has started to move
+        var moved = false;
+        var inputs = ['wheel', 'touchstart', 'mousedown', 'keydown'];
+        function onInput() {
+            moved = true;
+            inputs.forEach(function(name) { document.removeEventListener(name, onInput, true); });
+        }
+        inputs.forEach(function(name) { document.addEventListener(name, onInput, true); });
+
+        window.addEventListener('load', function() {
+            window.setTimeout(function() {
+                if (renamed[hash] && !moved) go();
+                if (!document.fonts || !document.fonts.ready) return;
+                document.fonts.ready.then(function() {
+                    if (!moved && document.body.contains(target)) go();
+                    onInput();
+                });
+            }, 0);
+        });
     }
 
     // ------------------------------------------------------------ set-up

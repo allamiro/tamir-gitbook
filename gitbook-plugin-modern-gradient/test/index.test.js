@@ -57,7 +57,8 @@ describe('init hook', function() {
         ctx.values.pluginsConfig['modern-gradient'].should.eql({
             variant: 'premium-developer',
             variantClasses: 'mg-v-premium mg-v-dev',
-            editUrl: ''
+            editUrl: '',
+            expandableChapters: false
         });
     });
 
@@ -135,10 +136,10 @@ describe('page hooks', function() {
     });
 
     it('page wraps code blocks in figures', function() {
-        var page = { layout: 'home', content: '<pre><code class="lang-console">$ ls\n</code></pre>' };
+        var page = { content: '<pre><code class="lang-console">$ ls\n</code></pre>' };
         var out = plugin.hooks.page.call(context({}), page);
         out.should.equal(page);
-        out.content.should.startWith('<figure class="mg-code mg-terminal" data-lang="console">');
+        out.content.should.containEql('<figure class="mg-code mg-terminal" data-lang="console">');
     });
 
     describe('article chrome', function() {
@@ -191,9 +192,25 @@ describe('page hooks', function() {
             html.should.not.containEql('aria-current');
         });
 
-        it('leaves the home layout alone', function() {
-            var html = run({ path: 'README.md', layout: 'home', content: '<p>Hi</p>', next: ARTICLES[1] });
-            html.should.equal('<p>Hi</p>');
+        it('renders the home layout instead, without breadcrumbs or a pager', function() {
+            var page = { path: 'README.md', layout: 'home', recent: 0, content: '<h1>Book</h1><p>Hi</p>', next: ARTICLES[1] };
+            return plugin.hooks.page.call(bookContext(), page).then(function(out) {
+                out.should.equal(page);
+                out.content.should.startWith('<div class="mg-home-lead');
+                out.content.should.containEql('<a class="mg-card" href="guides/README.md">');
+                out.content.should.endWith('<p>Hi</p>');
+                out.content.should.not.containEql('mg-crumbs');
+                out.content.should.not.containEql('mg-pager');
+            });
+        });
+
+        it('adds neither to an ebook', function() {
+            ['home', undefined].forEach(function(layout) {
+                var ctx = bookContext();
+                ctx.output = { name: 'ebook' };
+                var page = { path: 'README.md', layout: layout, content: '<h1>Book</h1>', next: ARTICLES[1] };
+                plugin.hooks.page.call(ctx, page).content.should.equal('<h1>Book</h1>');
+            });
         });
 
         it('copes with a hook context that has no summary', function() {

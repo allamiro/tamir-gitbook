@@ -125,6 +125,10 @@ function pairs(tokens) {
         ['--tg-code-num', '--tg-code-line', 4.5, '--tg-code-bg'],
         // terminal prompts (.mg-pr) use --sx-com, also on highlighted lines
         ['--sx-com', '--tg-code-line', 4.5, '--tg-code-bg'],
+        ['--sx-str', '--tg-code-line', 4.5, '--tg-code-bg'],
+        ['--sx-num', '--tg-code-line', 4.5, '--tg-code-bg'],
+        ['--sx-fn', '--tg-code-line', 4.5, '--tg-code-bg'],
+        ['--sx-type', '--tg-code-line', 4.5, '--tg-code-bg'],
         // code block header: buttons and language pill
         ['--tg-muted', '--tg-code-head', 4.5],
         ['--tg-accent', '--tg-accent-soft', 4.5, '--tg-code-head'],

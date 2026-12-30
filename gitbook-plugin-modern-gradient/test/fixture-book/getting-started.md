@@ -1,3 +1,7 @@
+---
+description: "Install it and look around."
+icon: rocket
+---
 # Getting started
 
 A second page, so the tests can follow in-app navigation.

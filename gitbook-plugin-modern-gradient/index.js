@@ -9,6 +9,7 @@ var code = require('./lib/code');
 var callouts = require('./lib/callouts');
 var contentBlocks = require('./lib/blocks');
 var chrome = require('./lib/chrome');
+var home = require('./lib/home');
 var searchIndex = require('./lib/search-index');
 
 var CONFIG_KEY = 'pluginsConfig.modern-gradient';
@@ -64,6 +65,7 @@ module.exports = {
             'js/mg-core.js',
             'js/mg-code.js',
             'js/mg-content.js',
+            'js/mg-layout.js',
             'js/mg-search.js'
         ]
     },
@@ -100,7 +102,8 @@ module.exports = {
             });
             if (hasExpandable) {
                 this.log.warn.ln('modern-gradient: expandable-chapters is listed; ' +
-                    'Modern Gradient provides collapsible chapters itself. Remove it from book.json.');
+                    'Modern Gradient has collapsible chapters of its own, which stay off while it is. ' +
+                    'Remove it from book.json.');
             }
 
             // Normalised values for the templates (page.html, header.html) and
@@ -108,6 +111,7 @@ module.exports = {
             this.config.set(CONFIG_KEY + '.variant', options.variant);
             this.config.set(CONFIG_KEY + '.variantClasses', options.variantClasses);
             this.config.set(CONFIG_KEY + '.editUrl', options.editUrl);
+            this.config.set(CONFIG_KEY + '.expandableChapters', hasExpandable);
         },
 
         // Raw Markdown, before GitBook wraps code in {% raw %}
@@ -126,9 +130,17 @@ module.exports = {
             html = callouts.transformTaskLists(html);
             html = code.transformCodeBlocks(html);
             if (isWebsite(this)) collector.add(page, html, searchIndex.pageUrl(page.path));
-            if (page.layout !== 'home') html = addArticleChrome(this, page, html);
             page.content = html;
-            return page;
+            // Navigation and the home layout belong to the website only
+            if (!isWebsite(this)) return page;
+            if (page.layout !== 'home') {
+                page.content = addArticleChrome(this, page, html);
+                return page;
+            }
+            return home.renderHome(page, this).then(function(content) {
+                page.content = content;
+                return page;
+            });
         },
 
         // Ctrl/Cmd-K dialog index, next to the pages (fetched relative to the book root)

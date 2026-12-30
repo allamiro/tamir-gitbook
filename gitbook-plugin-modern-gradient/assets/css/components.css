@@ -242,6 +242,248 @@ html.mg .mg-header #mg-menu {
     }
 }
 
+/* Sidebar (mg-layout.js) --------------------------------------------------- */
+
+.book-summary li.chapter {
+    position: relative;
+}
+
+html.mg-v-dev .book-summary ul.summary li a,
+html.mg-v-dev .book-summary ul.summary li span {
+    padding: 5px 10px;
+    font-size: 13.5px;
+}
+
+html.mg-v-premium .book-summary ul.summary li.active > a {
+    background: var(--tg-grad-soft);
+    box-shadow: inset 0 0 0 1px var(--tg-accent-border);
+}
+
+/* Room for the toggle beside the chapter title */
+.book-summary ul.summary li.mg-has-children > a,
+.book-summary ul.summary li.mg-has-children > span {
+    padding-right: 36px;
+    font-weight: 600;
+    color: var(--tg-text);
+}
+
+.book-summary ul.summary li.mg-has-children.active > a {
+    color: var(--tg-accent);
+}
+
+.book-summary ul.summary li.mg-has-children > span {
+    cursor: pointer;
+}
+
+.mg-tree-btn {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: none;
+    color: var(--tg-muted);
+    cursor: pointer;
+}
+
+.mg-tree-btn:hover {
+    background: var(--tg-surface-2);
+    color: var(--tg-text);
+}
+
+.mg-tree-btn svg {
+    width: 14px;
+    height: 14px;
+    transition: transform 0.18s;
+}
+
+.mg-tree-btn[aria-expanded="false"] svg {
+    transform: rotate(-90deg);
+}
+
+.mg-tree-btn:focus-visible,
+.mg-resize:focus-visible {
+    outline: 2px solid var(--tg-focus);
+    outline-offset: -2px;
+}
+
+.book-summary ul.articles[hidden] {
+    display: none;
+}
+
+/* The edge between sidebar and page, only while both are on screen */
+.mg-resize,
+.mg-scrim,
+.mg-drawer-close {
+    display: none;
+}
+
+@media (min-width: 920px) {
+    .book.with-summary .mg-resize {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(var(--tg-sidebar-w) - 4px);
+        z-index: 4;
+        display: block;
+        width: 8px;
+        cursor: col-resize;
+        touch-action: none;
+    }
+
+    .mg-resize::after {
+        content: "";
+        position: absolute;
+        inset: 0 3px;
+        border-radius: 2px;
+        background: var(--tg-grad);
+        opacity: 0;
+        transition: opacity 0.15s;
+    }
+
+    .mg-resize:hover::after,
+    .mg-resize:focus-visible::after,
+    html.mg-resizing .mg-resize::after {
+        opacity: 0.7;
+    }
+}
+
+html.mg-resizing,
+html.mg-resizing * {
+    cursor: col-resize !important;
+    user-select: none;
+}
+
+html.mg-resizing .book-summary,
+html.mg-resizing .book-body {
+    transition: none !important;
+}
+
+/* Below 920px the sidebar is a drawer over the page. theme-default instead
+   pushes the page aside (600px and up) or off screen (below), hence .book */
+@media (max-width: 919px) {
+    html.mg .book .book-body,
+    html.mg .book.with-summary .book-body {
+        left: 0;
+        transform: none;
+    }
+
+    html.mg .book .book-summary,
+    html.mg .book.with-summary .book-summary {
+        position: fixed;
+        left: 0;
+        z-index: 40;
+        width: min(310px, 86%);
+        padding-top: 12px;
+        box-shadow: var(--tg-shadow-lg);
+        transform: translateX(-102%);
+        visibility: hidden;
+        transition: transform 0.22s ease, visibility 0s 0.22s;
+        overscroll-behavior: contain;
+    }
+
+    html.mg.mg-drawer-open .book .book-summary,
+    html.mg.mg-drawer-open .book.with-summary .book-summary {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.22s ease;
+    }
+
+    html.mg.mg-drawer-open .mg-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        display: block;
+        background: rgba(10, 12, 22, 0.45);
+    }
+
+    .mg-drawer-close {
+        display: grid;
+        width: 44px;
+        height: 44px;
+        margin: 0 0 0 auto;
+    }
+
+    .mg-drawer-close svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Finger-sized rows */
+    html.mg .book-summary ul.summary li a,
+    html.mg .book-summary ul.summary li span {
+        padding: 12px 10px;
+        font-size: 14.5px;
+    }
+
+    html.mg .book-summary ul.summary li.mg-has-children > a,
+    html.mg .book-summary ul.summary li.mg-has-children > span {
+        padding-right: 48px;
+    }
+
+    .mg-tree-btn {
+        top: 0;
+        right: 0;
+        width: 44px;
+        height: 44px;
+    }
+
+    /* One menu button: the drawer's */
+    html.mg .mg-header > .btn:has(> .fa-align-justify) {
+        display: none;
+    }
+}
+
+/* Focus mode: the page alone */
+html.mg-focus-mode .book .book-summary,
+html.mg-focus-mode .book.with-summary .mg-resize,
+html.mg.mg-focus-mode .mg-header #mg-menu,
+html.mg.mg-focus-mode .mg-header .mg-search-btn,
+html.mg-focus-mode .mg-header > .btn {
+    display: none;
+}
+
+html.mg-focus-mode .book .book-body,
+html.mg-focus-mode .book.with-summary .book-body {
+    left: 0;
+}
+
+html.mg-focus-mode .book-body .body-inner > .mg-toc {
+    display: none;
+}
+
+html.mg-focus-mode {
+    --tg-content-w: 700px;
+}
+
+/* Hidden on phones, but never while it is the only way out */
+html.mg.mg-focus-mode .mg-header #mg-focus {
+    display: inline-grid;
+    border-color: var(--tg-accent-border);
+    background: var(--tg-accent-soft);
+    color: var(--tg-accent);
+}
+
+@media (min-width: 1240px) {
+    html.mg-focus-mode .book-body .body-inner {
+        grid-template-columns: minmax(0, 1fr) minmax(0, calc(var(--tg-content-w) + 80px)) minmax(0, 1fr);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-summary,
+    .book-body,
+    .mg-resize::after,
+    .mg-tree-btn svg {
+        transition: none !important;
+    }
+}
+
 /* Article chrome: breadcrumbs, eyebrow, meta chips, prerequisites --------
    (server-rendered by lib/chrome.js, so they read without JavaScript) */
 
@@ -279,10 +521,21 @@ html.mg .mg-header #mg-menu {
     text-decoration: underline;
 }
 
+/* Beside the first line when a long title wraps */
 .mg-crumbs .mg-i {
+    align-self: flex-start;
     width: 12px;
     height: 12px;
+    margin-top: calc((1.5em - 12px) / 2);
     opacity: 0.7;
+}
+
+/* Finger-sized links that take no extra room */
+@media (max-width: 919px) {
+    .markdown-section .mg-crumbs a {
+        margin: -13px -4px;
+        padding: 13px 4px;
+    }
 }
 
 .mg-crumbs [aria-current] {
@@ -644,9 +897,8 @@ html.mg-v-premium .mg-toc li a.active {
 
 .mg-toc-actions {
     display: grid;
-    gap: 6px;
     margin-top: 18px;
-    padding-top: 14px;
+    padding-top: 12px;
     border-top: 1px solid var(--tg-border);
 }
 
@@ -655,7 +907,7 @@ html.mg-v-premium .mg-toc li a.active {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 2px 0;
+    padding: 4px 0;
     font: inherit;
     font-size: 13px;
     text-align: left;
@@ -1645,4 +1897,444 @@ code.mg-search-t {
 @media (prefers-reduced-motion: no-preference) {
     .mg-search-overlay:not([hidden]) .mg-search-dialog { animation: mg-search-in 120ms ease-out; }
     @keyframes mg-search-in { from { transform: translateY(-6px); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* Home layout (lib/home.js) ------------------------------------------------ */
+
+/* The hero's wash runs the full width of the page; everything else keeps to
+   one 1040px column. --mg-home-x is the space left and right of it. */
+.page-inner:has(.mg-home-lead) {
+    --mg-home-x: max(40px, calc(50% - 520px));
+    max-width: none;
+    padding: 0 0 60px;
+}
+
+.page-inner:has(.mg-home-lead) > .search-results,
+.page-inner:has(.mg-home-lead) #book-search-results > .search-results {
+    padding: 30px var(--mg-home-x);
+}
+
+/* The page's own Markdown, below the generated sections */
+.markdown-section > .mg-home-lead:not(:last-child) {
+    margin-bottom: 48px;
+}
+
+.markdown-section:has(> .mg-home-lead) > *:not(.mg-home-lead) {
+    max-width: var(--tg-content-w);
+    margin-right: var(--mg-home-x);
+    margin-left: var(--mg-home-x);
+}
+
+@media (min-width: 1240px) {
+    /* No table of contents beside a home page */
+    .book-body .body-inner:has(.mg-home-lead) > .page-wrapper {
+        grid-column: 1 / -1;
+    }
+}
+
+.mg-home-sections {
+    padding: 0 var(--mg-home-x);
+}
+
+.mg-hero {
+    position: relative;
+    padding: 64px var(--mg-home-x) 54px;
+    text-align: center;
+    background: var(--tg-grad-soft);
+    border-bottom: 1px solid var(--tg-border);
+}
+
+html.mg-v-premium .mg-hero {
+    background:
+        radial-gradient(600px 260px at 18% 10%, rgba(99, 102, 241, 0.16), transparent 70%),
+        radial-gradient(520px 240px at 82% 0%, rgba(14, 165, 233, 0.14), transparent 70%),
+        radial-gradient(500px 260px at 50% 110%, rgba(139, 92, 246, 0.12), transparent 70%);
+}
+
+/* Fine dot grid that fades out */
+.mg-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(color-mix(in srgb, var(--tg-text) 13%, transparent) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 65%);
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 65%);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.mg-hero > * {
+    position: relative;
+}
+
+.markdown-section .mg-hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 4px 14px 4px 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+    color: var(--tg-text-2);
+    background: var(--tg-surface);
+    border: 1px solid var(--tg-accent-border);
+    border-radius: 99px;
+    box-shadow: var(--tg-shadow-sm);
+}
+
+.markdown-section .mg-hero-pill b {
+    flex: none;
+    padding: 2px 9px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--tg-grad-strong);
+    border-radius: 99px;
+}
+
+.markdown-section .mg-hero h1 {
+    max-width: 760px;
+    margin: 0 auto 12px;
+    font-size: clamp(30px, 4.4vw, 46px);
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+}
+
+.mg-hero-hl {
+    color: transparent;
+    background: var(--tg-grad-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+@media (forced-colors: active) {
+    .mg-hero-hl {
+        color: inherit;
+        background: none;
+    }
+}
+
+.markdown-section .mg-hero-tagline {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--tg-text-2);
+    text-wrap: pretty;
+}
+
+/* Needs JavaScript, like the header's search button */
+.mg-hero-search {
+    display: none;
+}
+
+html.mg .mg-hero-search {
+    display: flex;
+    width: 100%;
+    max-width: 560px;
+    height: 52px;
+    margin: 26px auto 0;
+    padding: 0 16px;
+    font-size: 15.5px;
+    background: var(--tg-surface);
+    border-color: var(--tg-border-strong);
+    border-radius: 14px;
+    box-shadow: var(--tg-shadow-md);
+}
+
+.mg-hero-search .mg-i {
+    width: 18px;
+    height: 18px;
+}
+
+.markdown-section .mg-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 16px 0 0;
+    font-size: 13.5px;
+    color: var(--tg-muted);
+}
+
+.markdown-section .mg-quick a {
+    padding: 4px 12px;
+    color: var(--tg-text-2);
+    text-decoration: none;
+    background: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: 99px;
+}
+
+.markdown-section .mg-home-lead h2 {
+    margin: 40px 0 14px;
+    padding: 0;
+    font-size: 19px;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+    border: 0;
+}
+
+.mg-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+}
+
+.markdown-section .mg-card,
+.markdown-section .mg-feature {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    color: var(--tg-text-2);
+    text-decoration: none;
+    overflow-wrap: break-word;
+    background: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: var(--tg-radius-lg);
+    box-shadow: var(--tg-shadow-sm);
+    transition: border-color 0.15s, box-shadow 0.2s, transform 0.2s;
+}
+
+.mg-card-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    margin-bottom: 14px;
+    color: var(--tg-accent);
+    background: var(--tg-grad-soft);
+    border: 1px solid var(--tg-accent-border);
+    border-radius: 10px;
+}
+
+.markdown-section .mg-card h3,
+.markdown-section .mg-feature h3 {
+    margin: 0 0 4px;
+    font-size: 16px;
+    line-height: 1.4;
+}
+
+.markdown-section .mg-card p,
+.markdown-section .mg-feature p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+/* Counts line up along the bottom of a row of cards */
+.mg-card-count {
+    margin-top: auto;
+    padding-top: 14px;
+    font-size: 12.5px;
+    color: var(--tg-muted);
+}
+
+.mg-home-split {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    column-gap: 24px;
+    align-items: start;
+}
+
+.mg-home-col {
+    min-width: 0;
+}
+
+.mg-features {
+    display: grid;
+    gap: 16px;
+}
+
+/* Side by side when there is no "Recently updated" beside them */
+.mg-home-col:only-child .mg-features {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.markdown-section .mg-feature {
+    overflow: hidden;
+}
+
+.mg-feature::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--tg-grad);
+}
+
+.mg-feature-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--tg-accent);
+}
+
+html.mg-v-dev .mg-feature-eyebrow {
+    font-family: var(--tg-mono);
+    font-weight: 500;
+}
+
+.mg-feature-eyebrow .mg-i {
+    width: 14px;
+    height: 14px;
+}
+
+.mg-feature h3 .mg-i {
+    width: 16px;
+    height: 16px;
+    margin-left: 6px;
+    color: var(--tg-accent);
+}
+
+.markdown-section .mg-recent {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    list-style: none;
+    background: var(--tg-surface);
+    border: 1px solid var(--tg-border);
+    border-radius: var(--tg-radius-lg);
+    box-shadow: var(--tg-shadow-sm);
+}
+
+.markdown-section .mg-recent li {
+    margin: 0;
+    border-top: 1px solid var(--tg-border);
+}
+
+.markdown-section .mg-recent li:first-child {
+    border-top: 0;
+}
+
+.markdown-section .mg-recent a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 44px;
+    padding: 12px 16px;
+    line-height: 1.45;
+    color: var(--tg-text-2);
+    text-decoration: none;
+}
+
+.mg-recent-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.markdown-section .mg-recent b {
+    display: block;
+    font-size: 14.5px;
+    font-weight: 600;
+}
+
+.mg-recent small,
+.mg-recent time {
+    font-size: 12.5px;
+    color: var(--tg-muted);
+}
+
+.mg-recent time {
+    flex: none;
+    white-space: nowrap;
+}
+
+.markdown-section .mg-card:focus-visible,
+.markdown-section .mg-feature:focus-visible,
+.markdown-section .mg-recent a:focus-visible {
+    outline: 2px solid var(--tg-focus);
+    outline-offset: -2px;
+}
+
+@media (hover: hover) {
+    .markdown-section a.mg-card:hover,
+    .markdown-section a.mg-feature:hover {
+        border-color: var(--tg-accent-border);
+        box-shadow: var(--tg-shadow-md);
+    }
+
+    html.mg-v-premium .markdown-section a.mg-card:hover,
+    html.mg-v-premium .markdown-section a.mg-feature:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Gradient border: the ring is what the two masks leave over */
+    html.mg-v-premium a.mg-card::after {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        padding: 1px;
+        background: var(--tg-grad);
+        border-radius: inherit;
+        -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+        opacity: 0;
+        transition: opacity 0.2s;
+        pointer-events: none;
+    }
+
+    html.mg-v-premium a.mg-card:hover::after {
+        opacity: 0.8;
+    }
+
+    .markdown-section .mg-quick a:hover {
+        color: var(--tg-accent);
+        border-color: var(--tg-accent-border);
+    }
+
+    .markdown-section .mg-recent a:hover {
+        background: var(--tg-surface-2);
+    }
+}
+
+@media (max-width: 559px) {
+    .page-inner:has(.mg-home-lead) {
+        --mg-home-x: 16px;
+        padding-bottom: 40px;
+    }
+
+    .mg-hero {
+        padding-top: 40px;
+        padding-bottom: 34px;
+    }
+
+    .markdown-section .mg-hero-tagline {
+        font-size: 16px;
+    }
+
+    .mg-hero-search kbd {
+        display: none;
+    }
+
+    .markdown-section .mg-quick a {
+        padding: 10px 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .markdown-section .mg-card,
+    .markdown-section .mg-feature,
+    html.mg-v-premium a.mg-card::after {
+        transition: none;
+    }
+
+    html.mg-v-premium .markdown-section a.mg-card:hover,
+    html.mg-v-premium .markdown-section a.mg-feature:hover {
+        transform: none;
+    }
 }

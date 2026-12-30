@@ -450,83 +450,84 @@ body {
     border: 0;
 }
 
-/* highlight.js token colours (theme-default's plugin selectors are long, so
- * the prefix below matches their specificity; this file loads later and wins) */
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs {
+/* highlight.js token colours. The highlight plugin's selectors are long; the
+ * same prefix plus .normal (theme-default's own class) outranks them, whichever
+ * of the two stylesheets a book loads last */
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs {
     padding: 0;
     color: inherit;
     background: transparent;
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-comment,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-quote {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-comment,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-quote {
     color: var(--sx-com);
     font-style: italic;
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-keyword,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-selector-tag,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-doctag,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-meta-keyword {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-keyword,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-selector-tag,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-doctag,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-meta-keyword {
     color: var(--sx-kw);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-string,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-meta-string,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-addition,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-bullet {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-string,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-meta-string,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-addition,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-bullet {
     color: var(--sx-str);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-number,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-literal,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-symbol {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-number,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-literal,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-symbol {
     color: var(--sx-num);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-attr,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-attribute,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-selector-attr,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-selector-pseudo,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-link {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-attr,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-attribute,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-selector-attr,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-selector-pseudo,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-link {
     color: var(--sx-key);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-title,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-section,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-selector-class,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-selector-id {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-title,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-section,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-selector-class,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-selector-id {
     color: var(--sx-fn);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-variable,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-template-variable,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-tag,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-name,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-regexp,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-deletion {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-variable,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-template-variable,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-tag,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-name,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-regexp,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-deletion {
     color: var(--sx-var);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-type,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-built_in,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-builtin-name,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-class {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-type,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-built_in,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-builtin-name,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-class {
     color: var(--sx-type);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-meta,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-params,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-subst,
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-formula {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-meta,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-params,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-subst,
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-formula {
     color: var(--sx-punc);
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-emphasis {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-emphasis {
     font-style: italic;
 }
 
-.book .book-body .page-wrapper .page-inner section.markdown-section pre .hljs-strong {
+.book .book-body .page-wrapper .page-inner section.markdown-section.normal pre .hljs-strong {
     font-weight: 700;
 }
 
