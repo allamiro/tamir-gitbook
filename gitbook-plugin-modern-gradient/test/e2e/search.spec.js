@@ -61,6 +61,23 @@ test.describe('search dialog', () => {
         await expect(dialog(page)).toBeHidden();
     });
 
+    test('a repeated heading leads to its own section', async ({ page }) => {
+        const index = await (await page.request.get('modern-gradient/search.json')).json();
+        const anchors = index.filter((e) => e.c === 'section' && e.u.startsWith('guides/dupes.html#'))
+            .map((e) => e.u.split('#')[1]);
+        await page.goto('guides/dupes.html');
+        await expect(page.locator('.mg-anchor')).toHaveCount(4);
+        const ids = await page.locator('.markdown-section h2, .markdown-section h3').evaluateAll((els) => els.map((h) => h.id));
+        expect(anchors).toEqual(ids);
+    });
+
+    test('every page in the index exists', async ({ page }) => {
+        const index = await (await page.request.get('modern-gradient/search.json')).json();
+        for (const url of new Set(index.map((e) => e.u.split('#')[0]))) {
+            expect((await page.request.get(url)).status(), url).toBe(200);
+        }
+    });
+
     test('"/" opens it, but not while typing in the sidebar search', async ({ page }) => {
         await page.goto('./');
         await page.locator('.book-summary').click({ position: { x: 5, y: 5 } }).catch(() => {});

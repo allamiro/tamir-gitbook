@@ -186,7 +186,8 @@
         return ((text || h).textContent || '').replace(/\s+/g, ' ').trim();
     }
 
-    // Distinct ids for repeated headings; returns the ids that changed
+    // Distinct ids for repeated headings; returns the ids that changed.
+    // headingIds in lib/search-index.js predicts them for the search index.
     function dedupeIds(section) {
         var seen = {};
         var renamed = {};

@@ -13,6 +13,30 @@ var PAGE_HTML = '<h1>Getting started</h1><p>Install the <strong>wiki</strong> fa
     '<h2 id="custom-id">Run it <em>now</em> !!</h2><p>more</p>';
 
 describe('search index', function() {
+    describe('repeated headings', function() {
+        function urls(html) {
+            var c = searchIndex.createCollector();
+            c.add({ title: 'P' }, html, 'p.html');
+            return JSON.parse(c.toJSON()).filter(function(e) { return e.c !== 'page'; })
+                .map(function(e) { return e.u.split('#')[1]; });
+        }
+
+        it('get the numbered ids the page gives them', function() {
+            urls('<h2>Setup</h2><h3>Options</h3><h2>Setup</h2><h3>Options</h3><h2>Setup</h2>')
+                .should.eql(['setup', 'options', 'setup-1', 'options-1', 'setup-2']);
+        });
+
+        it('count headings of every level and skip ids in use', function() {
+            urls('<h1>Setup</h1><h2>Setup</h2><h4>Setup</h4><h2>Setup</h2>').should.eql(['setup-1', 'setup-3']);
+            urls('<h2>Setup</h2><h2>Setup</h2><h2>Setup 1</h2><p id="setup-2">x</p>')
+                .should.eql(['setup', 'setup-3', 'setup-1']);
+        });
+
+        it('lead a command to its own section', function() {
+            urls('<h2>Run</h2><h2>Run</h2>' + TERMINAL).should.eql(['run', 'run-1', 'run-1']);
+        });
+    });
+
     describe('slug', function() {
         it('matches GitBook 3 heading ids (github-slugid)', function() {
             searchIndex.slug('Hello World').should.equal('hello-world');
@@ -74,6 +98,11 @@ describe('search index', function() {
 
     it('maps page paths to output URLs', function() {
         searchIndex.pageUrl('README.md').should.equal('index.html');
+        searchIndex.pageUrl('intro.md', 'intro.md').should.equal('index.html');
+        searchIndex.pageUrl('intro.md', './intro.md').should.equal('index.html');
+        searchIndex.pageUrl('docs/start.md', 'docs/start.md').should.equal('docs/index.html');
+        searchIndex.pageUrl('chapter/intro.md', 'intro.md').should.equal('chapter/intro.html');
+        searchIndex.pageUrl('v1.2-notes.md').should.equal('v1.2-notes.html');
         searchIndex.pageUrl('chapter-1/README.md').should.equal('chapter-1/index.html');
         searchIndex.pageUrl('chapter-1/getting-started.md').should.equal('chapter-1/getting-started.html');
     });

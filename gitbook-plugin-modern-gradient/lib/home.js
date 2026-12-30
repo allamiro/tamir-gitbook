@@ -99,7 +99,7 @@ function renderHero(hero, title, toURL) {
     if (badge && badgeText) {
         html += '<p class="mg-hero-pill"><b>' + escapeHtml(badge) + '</b> ' + escapeHtml(badgeText) + '</p>';
     }
-    html += '<h1>' + escapeHtml(title) +
+    html += '<h1 id="mg-home">' + escapeHtml(title) +
         (highlight ? ' <span class="mg-hero-hl">' + escapeHtml(highlight) + '</span>' : '') + '</h1>';
     if (text(hero.tagline)) html += '<p class="mg-hero-tagline">' + escapeHtml(text(hero.tagline)) + '</p>';
 
@@ -119,11 +119,11 @@ function renderHero(hero, title, toURL) {
 
 // ---------------------------------------------------------------- categories
 
-function card(item) {
+function card(item, i) {
     var tag = item.url ? 'a' : 'div';
     return '<' + tag + ' class="mg-card"' + (item.url ? ' href="' + escapeHtml(item.url) + '"' : '') + '>' +
         '<span class="mg-card-icon">' + svgIcon(item.icon) + '</span>' +
-        '<h3>' + escapeHtml(item.title) + '</h3>' +
+        '<h3 id="mg-home-category-' + (i + 1) + '">' + escapeHtml(item.title) + '</h3>' +
         (item.description ? '<p>' + escapeHtml(item.description) + '</p>' : '') +
         (item.count ? '<span class="mg-card-count">' + item.count + (item.count === 1 ? ' page' : ' pages') + '</span>' : '') +
         '</' + tag + '>';
@@ -179,7 +179,7 @@ function renderCategories(api, page, toURL) {
         listedCategories(api, page.categories, toURL) : autoCategories(api, page, toURL);
     return items.then(function(list) {
         if (!list.length) return '';
-        return '<h2>Browse by category</h2><div class="mg-cards">' + list.map(card).join('') + '</div>';
+        return '<h2 id="mg-home-categories">Browse by category</h2><div class="mg-cards">' + list.map(card).join('') + '</div>';
     });
 }
 
@@ -207,7 +207,7 @@ function renderRecent(api, page, toURL, findRecent) {
     return findRecent(api, root, n).then(function(list) {
         if (!list.length) return '';
         var articles = articlesOf(api);
-        return '<div class="mg-home-col"><h2>Recently updated</h2><ul class="mg-recent">' + list.map(function(item) {
+        return '<div class="mg-home-col"><h2 id="mg-home-recent">Recently updated</h2><ul class="mg-recent">' + list.map(function(item) {
             var parents = parentTitles(articles, item.level);
             return '<li><a href="' + escapeHtml(toURL(item.path)) + '"><span class="mg-recent-text"><b>' +
                 escapeHtml(item.title) + '</b>' + (parents ? '<small>' + escapeHtml(parents) + '</small>' : '') +
@@ -224,7 +224,7 @@ function renderRecent(api, page, toURL, findRecent) {
 function renderFeatured(api, page, toURL) {
     var list = objects(page.featured).filter(function(item) { return text(item.title); });
     if (!list.length) return Promise.resolve('');
-    return Promise.all(list.map(function(item) {
+    return Promise.all(list.map(function(item, i) {
         var link = text(item.link);
         var file = /\.md(#|$)/i.test(link) && !/^[a-z][a-z0-9+.-]*:|^\/\//i.test(link) ? link.split('#')[0] : '';
         return readFile(api, file).then(function(markdown) {
@@ -236,12 +236,12 @@ function renderFeatured(api, page, toURL) {
                 (eyebrow ? '<span class="mg-feature-eyebrow">' +
                     svgIcon(iconName(api, item.icon || 'sparkle', 'featured "' + text(item.title) + '"')) +
                     escapeHtml(eyebrow) + '</span>' : '') +
-                '<h3>' + escapeHtml(text(item.title)) + (url ? svgIcon('arrow-right') : '') + '</h3>' +
+                '<h3 id="mg-home-featured-' + (i + 1) + '">' + escapeHtml(text(item.title)) + (url ? svgIcon('arrow-right') : '') + '</h3>' +
                 (text(item.text) ? '<p>' + escapeHtml(text(item.text)) + '</p>' : '') +
                 '</' + tag + '>';
         });
     })).then(function(cards) {
-        return '<div class="mg-home-col"><h2>Featured</h2><div class="mg-features">' + cards.join('') + '</div></div>';
+        return '<div class="mg-home-col"><h2 id="mg-home-featured">Featured</h2><div class="mg-features">' + cards.join('') + '</div></div>';
     });
 }
 
@@ -254,6 +254,8 @@ function plainText(html) {
 
 // -> Promise<html>: the generated sections, then the page's own content.
 // The hero has the page's only <h1>: hero.title, else the Markdown title.
+// Generated headings carry ids of their own, so they never take the id of a
+// heading the author wrote.
 function renderHome(page, api, options) {
     var opts = options || {};
     var content = String(opts.content == null ? page.content || '' : opts.content);

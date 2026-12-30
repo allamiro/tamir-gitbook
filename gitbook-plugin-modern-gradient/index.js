@@ -129,7 +129,8 @@ module.exports = {
             html = callouts.transformAlerts(html);
             html = callouts.transformTaskLists(html);
             html = code.transformCodeBlocks(html);
-            if (isWebsite(this)) collector.add(page, html, searchIndex.pageUrl(page.path));
+            if (isWebsite(this)) collector.add(page, html,
+                searchIndex.pageUrl(page.path, this.config && this.config.get('structure.readme')));
             page.content = html;
             // Navigation and the home layout belong to the website only
             if (!isWebsite(this)) return page;

@@ -65,9 +65,42 @@ function stripAsides(html) {
     return out + html.slice(pos);
 }
 
-// README.md -> index.html, a/b.md -> a/b.html
-function pageUrl(path) {
-    return String(path || '').replace(/(^|\/)README\.md$/i, '$1index.html').replace(/\.md$/i, '.html');
+// README.md -> index.html, a/b.md -> a/b.html, as GitBook names its output.
+// The book's first page is index.html too, whatever structure.readme calls it.
+function pageUrl(path, readme) {
+    var base = String(path || '').replace(/\\/g, '/').replace(/^(\.\/)+/, '').replace(/\.[^./]+$/, '');
+    var home = String(readme || '').replace(/\\/g, '/').replace(/^(\.\/)+/, '').replace(/\.[^./]+$/, '');
+    if (/(^|\/)README$/i.test(base) || (home && base.toLowerCase() === home.toLowerCase())) {
+        return base.replace(/[^/]*$/, 'index.html');
+    }
+    return base + '.html';
+}
+
+// The ids of the headings, in document order, as readers get them: GitBook
+// gives each its slug, then dedupeIds in assets/js/mg-content.js numbers the
+// repeated ones. The two must stay in step.
+function headingIds(html) {
+    var taken = {};
+    var raw = [];
+    var m;
+    var anyId = /<[a-z][^>]*\sid="([^"]+)"/gi;
+    while ((m = anyId.exec(html)) !== null) taken[m[1]] = true;
+    var heading = /<h([1-6])\b([^>]*)>([\s\S]*?)<\/h\1>/g;
+    while ((m = heading.exec(html)) !== null) {
+        var id = (/\sid="([^"]+)"/.exec(m[2]) || [])[1] || slug(plain(m[3])) || 'section';
+        raw.push(id);
+        taken[id] = true;
+    }
+    var seen = {};
+    return raw.map(function(id) {
+        if (seen[id]) {
+            var n = 1;
+            while (seen[id + '-' + n] || taken[id + '-' + n]) n++;
+            id = id + '-' + n;
+        }
+        seen[id] = true;
+        return id;
+    });
 }
 
 function createCollector() {
@@ -79,18 +112,20 @@ function createCollector() {
         entries.push({ c: 'page', t: title, s: snippet(firstPara ? plain(firstPara[1]) : ''), u: url });
 
         // headings and terminal commands in document order
-        var re = /<h([23])([^>]*)>([\s\S]*?)<\/h\1>|<span class="mg-ln mg-cmd">[\s\S]*?<code[^>]*>([\s\S]*?)<\/code>/g;
+        var ids = headingIds(html);
+        var at = 0;
+        var re = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>|<span class="mg-ln mg-cmd">[\s\S]*?<code[^>]*>([\s\S]*?)<\/code>/g;
         var anchor = '';
         var seen = {};
         var m;
         while ((m = re.exec(html)) !== null) {
             if (m[1]) {
-                var idAttr = /\sid="([^"]+)"/.exec(m[2]);
-                var text = plain(m[3]);
-                anchor = idAttr ? idAttr[1] : slug(text);
-                entries.push({ c: 'section', t: text, s: title, u: url + '#' + anchor });
+                var id = ids[at++];
+                if (m[1] !== '2' && m[1] !== '3') continue;
+                anchor = id;
+                entries.push({ c: 'section', t: plain(m[2]), s: title, u: url + '#' + anchor });
             } else {
-                var cmd = plain(m[4]);
+                var cmd = plain(m[3]);
                 if (!cmd || seen[cmd]) continue;
                 seen[cmd] = true;
                 entries.push({ c: 'command', t: cmd, s: title, u: url + (anchor ? '#' + anchor : '') });

@@ -41,6 +41,7 @@ echo "$home" | grep -q 'gitbook-plugin-modern-gradient/css/components.css' || fa
 echo "$home" | grep -q 'mg-v-premium' || fail "the theme's variant class is missing"
 echo "$home" | grep -q 'mg-hero' || fail "the home layout is missing"
 curl -fsS "$URL/gitbook/gitbook-plugin-modern-gradient/css/components.css" >/dev/null || fail "the theme's stylesheet is not served"
+curl -fsS "$URL/modern-gradient/search.json" | grep -q '"u":"index.html"' || fail "the search index misses the first page"
 echo "OK: theme"
 
 # Browser-style conditional requests crashed the server before the
