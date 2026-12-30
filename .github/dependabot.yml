@@ -32,3 +32,17 @@ updates:
       # Node 10.12. Only propose minor/patch.
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+
+  # Modern Gradient theme: only its test tools (mocha, should) are npm
+  # packages. The tests run on Node 10 too, so majors are not proposed; fixes
+  # below mocha 3 go in the "overrides" of the plugin's package.json.
+  - package-ecosystem: npm
+    directory: /gitbook-plugin-modern-gradient
+    schedule:
+      interval: weekly
+      day: monday
+    labels:
+      - dependencies
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
