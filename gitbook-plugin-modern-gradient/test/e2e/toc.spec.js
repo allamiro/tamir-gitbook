@@ -106,6 +106,27 @@ test.describe('table of contents', () => {
         await expect.poll(() => atTop(page.locator('#setup-1'))).toBe(true);
     });
 
+    test('a link to a heading in a closed tab opens the tab', async ({ page }) => {
+        const heading = page.locator('#homebrew');
+        await page.goto('components.html');
+        await expect(heading).toBeHidden();
+        await page.goto('code.html');
+        await page.goto('components.html#homebrew');
+        await expect(heading).toBeInViewport();
+
+        await page.goto('components.html#details');
+        await page.reload();
+        await expect(heading).toBeHidden();
+        await page.evaluate(() => {
+            const a = document.createElement('a');
+            a.href = '#homebrew';
+            a.textContent = 'in-page link';
+            document.querySelector('.markdown-section p').appendChild(a);
+            a.click();
+        });
+        await expect(heading).toBeInViewport();
+    });
+
     test.describe('when the fonts arrive after the page', () => {
         const slowFonts = (page) => page.route('**/*.woff2', async (route) => {
             await new Promise((resolve) => setTimeout(resolve, 700));

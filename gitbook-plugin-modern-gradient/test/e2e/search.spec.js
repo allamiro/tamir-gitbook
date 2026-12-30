@@ -71,6 +71,21 @@ test.describe('search dialog', () => {
         expect(anchors).toEqual(ids);
     });
 
+    for (const [from, where] of [['code.html', 'another page'], ['components.html', 'the same page']]) {
+        test('a command in a closed tab is shown, from ' + where, async ({ page }) => {
+            await page.goto(from);
+            await page.keyboard.press('Control+k');
+            await input(page).fill('winget install');
+            await page.locator('.mg-search-command', { hasText: 'winget install' })
+                .filter({ hasText: 'Components' }).click();
+            await expect(page).toHaveURL(/\/components\.html#tabs$/);
+            await expect(page.locator('.mg-tabpanel:visible .mg-cmd', { hasText: 'winget install' })).toBeVisible();
+            // for this visit only: the saved choice is the reader's own
+            await page.goto('components.html');
+            await expect(page.locator('.mg-tab[aria-selected="true"]').first()).toHaveText('Linux');
+        });
+    }
+
     test('every page in the index exists', async ({ page }) => {
         const index = await (await page.request.get('modern-gradient/search.json')).json();
         for (const url of new Set(index.map((e) => e.u.split('#')[0]))) {

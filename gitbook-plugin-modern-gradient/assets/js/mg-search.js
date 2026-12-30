@@ -277,11 +277,38 @@
     }
 
     // ------------------------------------------------------------ navigation
+    var pending = null;        // a command whose page is still loading
+
+    // A command may sit in a tab that is not selected: open that tab. It is
+    // the first one with this text below the entry's heading.
+    function revealCommand(entry) {
+        var content = window.MG.content;
+        if (!content || entry.c !== 'command') return;
+        var hash = entry.u.indexOf('#');
+        var heading = hash === -1 ? null : content.hashTarget(entry.u.slice(hash));
+        var rows = document.querySelectorAll('.markdown-section .mg-cmd');
+        for (var i = 0; i < rows.length; i++) {
+            var code = rows[i].querySelector('code');
+            if (!code || code.textContent.replace(/\s+/g, ' ').trim() !== entry.t) continue;
+            if (heading && !(heading.compareDocumentPosition(rows[i]) & 4)) continue; // 4: follows
+            content.reveal(rows[i]);
+            return;
+        }
+    }
+
+    window.MG.onPage(function() {
+        var entry = pending;
+        pending = null;
+        if (entry && new URL(entry.u, rootURL()).pathname === window.location.pathname) revealCommand(entry);
+    });
+
     function open(i) {
         var entry = items[i];
         if (!entry) return;
         var target = new URL(entry.u, rootURL());
         hide(false);
+        if (target.pathname === window.location.pathname) revealCommand(entry);
+        else pending = entry;
         // theme-default navigates in-app for links clicked inside .page-inner
         // (a delegated handler on document, so a native click on a temporary link works)
         var host = document.querySelector('.book .page-inner');

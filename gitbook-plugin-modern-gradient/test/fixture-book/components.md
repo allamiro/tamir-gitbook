@@ -64,6 +64,8 @@ The same titles again, so the groups stay in sync:
 {% tab title="Linux" %}
 Linux text.
 {% tab title="macOS" %}
+### Homebrew
+
 macOS text.
 {% tab title="Windows" %}
 Windows text.

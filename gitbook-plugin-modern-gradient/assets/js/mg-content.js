@@ -71,6 +71,39 @@
         MG.store.set('tab:' + sync, slug);
     }
 
+    // Opens the tabs and <details> around an element; true if any was closed.
+    // Only this tab group changes, and the reader's own choice stays saved.
+    function reveal(el) {
+        var opened = false;
+        for (var node = el && el.parentNode; node && node.nodeType === 1; node = node.parentNode) {
+            if (node.tagName === 'DETAILS' && !node.open) {
+                node.open = true;
+                opened = true;
+            } else if (hasClass(node, 'mg-tabpanel') && node.hidden) {
+                opened = selectIn(node.parentNode, node.getAttribute('data-panel')) || opened;
+            }
+        }
+        return opened;
+    }
+
+    // The element a "#hash" points at
+    function hashTarget(hash) {
+        var id = String(hash || '').replace(/^#/, '');
+        try {
+            id = decodeURIComponent(id);
+        } catch (e) { /* keep it as is */ }
+        return id ? document.getElementById(id) : null;
+    }
+
+    // Links within the page: open what hides the target before theme-default
+    // (a handler on document) works out where to scroll
+    window.addEventListener('click', function(e) {
+        var link = e.target && e.target.closest ? e.target.closest('a[href*="#"]') : null;
+        if (link && link.pathname === window.location.pathname && link.host === window.location.host) {
+            reveal(hashTarget(link.hash));
+        }
+    }, true);
+
     function initTabs(root) {
         var groups = root.querySelectorAll('.mg-tabs');
         for (var i = 0; i < groups.length; i++) {
@@ -438,22 +471,20 @@
     }
 
     // The browser follows "#heading" itself, with two exceptions. A renamed
-    // duplicate ("#setup-1") did not exist yet when it looked. And on a first
+    // duplicate ("#setup-1") did not exist yet when it looked, and a heading
+    // in a closed tab was hidden. And on a first
     // load the web fonts can arrive after the jump, which changes the height
     // of the text above and leaves the heading under the header.
     function openAtHash(renamed) {
-        var hash = window.location.hash.slice(1);
-        try {
-            hash = decodeURIComponent(hash);
-        } catch (e) { /* keep it as is */ }
-        var target = hash && document.getElementById(hash);
+        var target = hashTarget(window.location.hash);
         if (!target) return;
+        var missed = reveal(target) || renamed[target.id];
 
         function go() {
             target.scrollIntoView({ block: 'start' });
         }
         if (document.readyState === 'complete') {
-            if (renamed[hash]) window.setTimeout(go, 0);
+            if (missed) window.setTimeout(go, 0);
             return;
         }
 
@@ -468,7 +499,7 @@
 
         window.addEventListener('load', function() {
             window.setTimeout(function() {
-                if (renamed[hash] && !moved) go();
+                if (missed && !moved) go();
                 if (!document.fonts || !document.fonts.ready) return;
                 document.fonts.ready.then(function() {
                     if (!moved && document.body.contains(target)) go();
@@ -480,7 +511,7 @@
 
     // ------------------------------------------------------------ set-up
 
-    MG.content = { selectTab: selectTab };
+    MG.content = { selectTab: selectTab, reveal: reveal, hashTarget: hashTarget };
 
     MG.onPage(function(root) {
         initTabs(root);
