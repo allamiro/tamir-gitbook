@@ -10,6 +10,7 @@ var callouts = require('./lib/callouts');
 var contentBlocks = require('./lib/blocks');
 var chrome = require('./lib/chrome');
 var home = require('./lib/home');
+var forEbook = require('./lib/ebook').forEbook;
 var searchIndex = require('./lib/search-index');
 
 var CONFIG_KEY = 'pluginsConfig.modern-gradient';
@@ -68,6 +69,11 @@ module.exports = {
             'js/mg-layout.js',
             'js/mg-search.js'
         ]
+    },
+
+    ebook: {
+        assets: './assets',
+        css: ['css/ebook.css']
     },
 
     // hint, tabs/tab, stepper/step, path
@@ -129,11 +135,14 @@ module.exports = {
             html = callouts.transformAlerts(html);
             html = callouts.transformTaskLists(html);
             html = code.transformCodeBlocks(html);
-            if (isWebsite(this)) collector.add(page, html,
+            // Search, navigation and the home layout belong to the website only
+            if (!isWebsite(this)) {
+                page.content = forEbook(html);
+                return page;
+            }
+            collector.add(page, html,
                 searchIndex.pageUrl(page.path, this.config && this.config.get('structure.readme')));
             page.content = html;
-            // Navigation and the home layout belong to the website only
-            if (!isWebsite(this)) return page;
             if (page.layout !== 'home') {
                 page.content = addArticleChrome(this, page, html);
                 return page;

@@ -12,6 +12,7 @@
 # Environment:
 #   TAMIR_GITBOOK_IMAGE  image to build with (default allamiro1/tamir-gitbook-wiki:latest)
 #   MG_NODE_MODULES      node_modules volume name (default tamir-gitbook-preview-node-modules)
+#   MG_FORMAT            website (default) or ebook, the pages a PDF or EPUB is made from
 #   MG_PLUGIN=0          do not mount the working-tree plugin (build as the image has it)
 set -eu
 
@@ -42,4 +43,4 @@ if [ "${MG_PLUGIN:-1}" != "0" ]; then
     set -- "$@" -v "$repo/gitbook-plugin-modern-gradient:/gitbook/node_modules/gitbook-plugin-modern-gradient:ro"
 fi
 
-docker run "$@" "$image" gitbook build /gitbook /out
+docker run "$@" "$image" gitbook build /gitbook /out --format "${MG_FORMAT:-website}"
