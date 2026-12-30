@@ -20,7 +20,7 @@ Write Markdown, start one container, and read your book at `localhost:4000`.
 
 [Quick start](#-quick-start) &nbsp;&nbsp; [Themes](themes/README.md) &nbsp;&nbsp; [Command line](#-maintained-gitbook-cli) &nbsp;&nbsp; [Security](#-security) &nbsp;&nbsp; [Troubleshooting](#-troubleshooting-this-image)
 
-<img src="docs/images/wiki-screenshot.png" alt="The sample wiki in a browser: chapters and a search box in the sidebar, the introduction page on the right" width="820">
+<img src="docs/images/wiki-screenshot.png" alt="The sample wiki in a browser: chapters in the sidebar, and a home page with a large search box and a card for each chapter" width="820">
 
 </div>
 
@@ -158,7 +158,7 @@ docker run -d -p 4000:4000 ghcr.io/allamiro/tamir-gitbook-wiki:2.2.0
 1. Edit Markdown files in the project directory — live reload picks up changes automatically
 2. Modify `book.json` to configure plugins and settings
 3. Update `SUMMARY.md` to change the table of contents
-4. Pick a look from [`themes/`](themes/) — ready-made themes inspired by today's GitBook.com (Modern, Modern Dark, Gradient, or the classic default) or made for one kind of book (Handbook, API Reference, Runbook, Dracula), selected with one line in `book.json` and customizable via CSS variables; see [themes/README.md](themes/README.md)
+4. Pick a look from [`themes/`](themes/) — ready-made themes inspired by today's GitBook.com (Modern, Modern Dark, Gradient, Modern Gradient, Apple, GitHub, or the classic default) or made for one kind of book (Handbook, API Reference, Runbook, Dracula), selected with one line in `book.json` and customizable via CSS variables; see [themes/README.md](themes/README.md). The sample book uses the full [Modern Gradient theme](themes/README.md#modern-gradient-full): home page, dark mode, Ctrl/Cmd-K search, tabs, steps and callouts
 5. Add an attribution footer (*Built with ♥ by Your Name*) with the bundled `site-footer` plugin — opt-in per book, see [themes/README.md](themes/README.md#attribution-footer)
 
 Build other outputs from inside the running container:

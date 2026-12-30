@@ -1,0 +1,50 @@
+/* Modern Gradient in PDF and EPUB: the few styles lib/ebook.js relies on */
+
+.mg-callout {
+    margin: 1em 0;
+    padding: 0.6em 1em;
+    border-left: 3px solid #4f46e5;
+    background: #f5f6fc;
+}
+
+.mg-callout-tip {
+    border-color: #0f7b4d;
+}
+
+.mg-callout-warning {
+    border-color: #b45309;
+}
+
+.mg-callout-danger {
+    border-color: #b91c1c;
+}
+
+.mg-callout-title,
+.mg-tab-title,
+.mg-code-title {
+    margin: 0 0 0.4em;
+    page-break-after: avoid;
+}
+
+.mg-tabpanel {
+    margin: 0 0 1em;
+}
+
+.mg-code {
+    margin: 1em 0;
+}
+
+.mg-checklist {
+    padding-left: 0;
+    list-style: none;
+}
+
+.mg-terminal pre,
+.mg-terminal code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.85em;
+}
+
+.mg-terminal pre code {
+    font-size: 1em;
+}

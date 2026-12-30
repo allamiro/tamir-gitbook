@@ -2,8 +2,11 @@
 # Lenient on style, strict on correctness.
 default: true
 MD013: false        # line length — prose lines are not wrapped
+MD014: false        # "$ command" blocks: the theme copies them without the prompt
 MD024:
   siblings_only: true
+MD025:
+  front_matter_title: ""  # the home layout's hero.title is not a second h1
 MD033: false        # inline HTML is fine in GitBook content
 MD034: false        # bare URLs are acceptable in docs
 MD036: false        # emphasis-as-heading used in book content

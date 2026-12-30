@@ -28,15 +28,19 @@ To go back to the stock GitBook look, remove the `styles` entry entirely.
 Other formats can have their own stylesheet if you generate them —
 `"styles": { "website": "themes/apple.css", "pdf": "themes/print.css" }`.
 
+This wiki itself uses the full Modern Gradient theme, which is a plugin; see
+[Modern Gradient (full)](#modern-gradient-full).
+
 ## Available themes
 
 | Theme | File | Look |
 |-------|------|------|
-| Modern | `themes/modern.css` | Clean light theme: soft sidebar, blue accent, rounded corners, styled hint blocks — the default for this wiki |
+| Modern | `themes/modern.css` | Clean light theme: soft sidebar, blue accent, rounded corners, styled hint blocks |
 | Modern Dark | `themes/modern-dark.css` | The same design in dark mode |
 | Gradient | `themes/gradient.css` | Modern with a violet-to-blue gradient header band and gradient page titles |
 | Apple | `themes/apple.css` | apple.com's documentation style: San Francisco type with tight tracking, large light headings, lots of whitespace, soft grey code panels and a translucent header |
 | GitHub | `themes/github.css` | GitHub's own repository/docs look: Primer greys, underlined `h1`/`h2`, boxed code, zebra-striped tables |
+| Modern Gradient | `themes/modern-gradient.css` | Indigo-to-sky gradient accents on soft surfaces, gradient page titles, card-style callouts and code blocks; follows the OS light/dark setting. CSS-only edition of the `modern-gradient` plugin (the plugin adds the mode toggle, bundled fonts, code-block tools, tabs, steppers, page table of contents and Ctrl/Cmd-K search) |
 | Handbook | `themes/handbook.css` | For company and team wikis: warm paper, brick red, large book-style titles, comfortable long reading |
 | API Reference | `themes/api-reference.css` | For developer docs: pine green, dense tables, dark code beside the text that explains it on wide screens |
 | Runbook | `themes/runbook.css` | For operations guides: dark, signal orange, large numbered steps, danger boxes that cannot be missed |
@@ -61,6 +65,106 @@ default; the Sepia reading mode is its light version.
 ### Dracula
 
 ![Dracula theme: API documentation in purple, pink and green on a dark page](../docs/images/themes/dracula.png)
+
+## Modern Gradient (full)
+
+The `modern-gradient` plugin is the complete theme: a home page layout, light and
+dark mode, search with Ctrl/Cmd-K, a contents list beside each page, collapsible
+chapters, a menu drawer on phones and tools on every code block. It is part of the
+image and off until a book lists it:
+
+```json
+{
+  "plugins": ["-sharing", "search", "highlight", "modern-gradient"],
+  "pluginsConfig": {
+    "modern-gradient": {
+      "variant": "premium-developer",
+      "subtitle": "Self-hosted docs",
+      "editUrl": "https://github.com/you/your-docs/edit/main/"
+    }
+  }
+}
+```
+
+Remove `styles.website` and `expandable-chapters` from `book.json` when you turn it
+on. After an image update, refresh your plugins with
+`docker compose down -v && docker compose up -d`.
+
+| Setting | Meaning |
+|---------|---------|
+| `variant` | `premium-developer` (default), `premium`, `developer` or `minimal` |
+| `subtitle` | A short line under the book title |
+| `editUrl` | Start of the "Edit this page" link; the page's path is added to it. Without it there is no link |
+
+Fonts and scripts are served by your own site, and the pages stay readable without
+JavaScript. If you only want the colours, use `themes/modern-gradient.css` as a
+[normal theme](#applying-a-theme) instead of the plugin, not with it.
+
+### Writing with it
+
+[Chapter 3 of the sample book](../chapter-3/README.md) shows each of these.
+
+| Block | Markdown |
+|-------|----------|
+| Callout | `> [!NOTE]`, `[!TIP]`, `[!IMPORTANT]`, `[!WARNING]` or `[!CAUTION]`, then the text on the next quoted line |
+| Callout with a title | `{% hint style="success", title="Saved" %}` … `{% endhint %}`; styles `info`, `success`, `warning`, `danger` |
+| Tabs | `{% tabs %}`, then `{% tab title="Linux" %}` for each tab, `{% endtabs %}` |
+| Steps | `{% stepper %}`, then `{% step %}` for each step, `{% endstepper %}` |
+| Code options | `{% code title="book.json" lineNumbers="true" highlight="3-4" %}` around a code block, then `{% endcode %}` |
+| Terminal | A code block with the language `console`: copying takes the commands only |
+| Checklist | `- [ ] To do` and `- [x] Done` |
+| Path | `{% path %}book.json{% endpath %}` |
+
+Leave an empty line between two blocks. A checklist item cannot hold a nested list,
+and a code title cannot contain `{{`.
+
+Front matter adds details to a page. Every key is optional:
+
+```yaml
+---
+description: "One line for the home page card."
+icon: rocket
+difficulty: beginner          # or intermediate, advanced
+readingTime: false            # hide "5 min read"
+prerequisites:
+  - "Docker 24 or later"
+---
+```
+
+### Home page
+
+Put `layout: home` in the front matter of your book's first page. The page's own
+text follows below the generated sections. Every other key is optional:
+
+```yaml
+---
+layout: home
+hero:
+  title: "Documentation that keeps up with"
+  highlight: "your infrastructure"    # in gradient colours after the title
+  tagline: "Install guides and runbooks."
+  badge: "New"                        # small label above the title;
+  badgeText: "Runs on Node 24"        # needs both lines
+  search: true                        # false hides the search button
+  quickLinks:
+    - { label: "Install", link: "install.md" }
+categories: auto                      # one card per chapter; false hides them
+featured:
+  - { eyebrow: "Guide", title: "First steps", text: "Ten minutes.", link: "install.md", icon: "rocket" }
+recent: 5                             # pages changed last; 0 hides them
+---
+```
+
+Links start at the book's root. For cards of your own, replace `auto` with a list
+of `{ title, description, icon, link }`. The dates of recent pages come from git;
+the list is left out when every page has the same date.
+
+Icons: `rocket`, `book`, `sliders`, `code`, `terminal`, `wrench`, `shield`,
+`server`, `database`, `cloud`, `palette`, `file`, `folder`, `sparkle`, `alert`,
+`layers`, `git`, `search`, `link`, `info`, `bulb`, `danger`, `clock`, `calendar`,
+`pencil`, `list`, `linux`, `apple`, `windows`.
+
+Source: [`gitbook-plugin-modern-gradient/`](../gitbook-plugin-modern-gradient/).
 
 ## Try themes from the menu
 

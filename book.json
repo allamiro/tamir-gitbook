@@ -6,14 +6,11 @@
   "structure": {
     "readme": "intro.md"
   },
-  "styles": {
-    "website": "themes/modern.css"
-  },
   "plugins": [
     "-sharing",
     "search",
     "theme-default",
-    "expandable-chapters",
+    "modern-gradient",
     "highlight",
     "back-to-top-button",
     "site-footer"
@@ -21,6 +18,10 @@
   "pluginsConfig": {
     "theme-default": {
       "showLevel": true
+    },
+    "modern-gradient": {
+      "variant": "premium-developer",
+      "subtitle": "Self-hosted docs"
     },
     "site-footer": {
       "author": "Tamir Suliman",

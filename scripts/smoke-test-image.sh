@@ -34,6 +34,16 @@ echo "OK: GitBook is serving"
 
 curl -fsS "$URL/" | grep -qi "Tamir GitBook Wiki" || fail "index page is missing its title"
 
+# The sample book uses the bundled theme: its stylesheet is linked and served,
+# and the variant reaches the page
+home=$(curl -fsS "$URL/")
+echo "$home" | grep -q 'gitbook-plugin-modern-gradient/css/components.css' || fail "the theme's stylesheet is not linked"
+echo "$home" | grep -q 'mg-v-premium' || fail "the theme's variant class is missing"
+echo "$home" | grep -q 'mg-hero' || fail "the home layout is missing"
+curl -fsS "$URL/gitbook/gitbook-plugin-modern-gradient/css/components.css" >/dev/null || fail "the theme's stylesheet is not served"
+curl -fsS "$URL/modern-gradient/search.json" | grep -q '"u":"index.html"' || fail "the search index misses the first page"
+echo "OK: theme"
+
 # Browser-style conditional requests crashed the server before the
 # send/_headers patch: check real caching semantics and that it survives
 etag=$(curl -fsSI "$URL/" | awk -F': ' 'tolower($1)=="etag"{print $2}' | tr -d '\r')
