@@ -1,0 +1,10 @@
+{
+  "name": "gitbook-plugin-theme-menu",
+  "version": "1.0.0",
+  "description": "Adds a list of themes to the reading settings menu, so you can try them on your own book",
+  "main": "index.js",
+  "engines": {
+    "gitbook": ">=3.0.0"
+  },
+  "license": "Apache-2.0"
+}

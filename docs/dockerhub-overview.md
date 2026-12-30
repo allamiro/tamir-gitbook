@@ -2,7 +2,7 @@
 
 A Docker image for self-hosting GitBook wikis. Everything in it is current
 and maintained: it runs on Node.js 24 LTS with this project's maintained
-GitBook CLI, ships with zero known vulnerabilities of any severity, and is
+GitBook CLI, is scanned for vulnerabilities daily, and is
 published multi-arch (amd64 and arm64) with signed images.
 
 The well-known legacy GitBook errors — `cb.apply is not a function`,
@@ -72,7 +72,7 @@ docker compose up -d
   startup. Wait for the container to report `healthy`.
 - If GitBook exits with `Couldn't locate plugins`, you bind-mounted over
   `/gitbook` without the `gitbook_modules` volume shown above.
-- Images are Trivy-scanned on every release and weekly; results are public in
+- Images are Trivy-scanned on every release and daily; results are public in
   the repository's Security tab. Images are cosign-signed (keyless OIDC).
 - The GitBook CLI is also available as a standalone npm package on every
   release: https://github.com/allamiro/tamir-gitbook/releases

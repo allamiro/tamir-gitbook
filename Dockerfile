@@ -15,7 +15,13 @@ LABEL org.opencontainers.image.title="tamir-gitbook-wiki" \
 # shipping libssl3/libcrypto3 3.5.7-r0 after Alpine had fixed CVE-2026-14456
 # in 3.5.8-r0). Then install dependencies and keep the global npm current
 # (the base image's bundled npm lags on its own dependency patches).
-RUN apk upgrade --no-cache \
+#
+# CI passes the current date as SECURITY_REFRESH. Without it the build cache
+# replays this layer from an earlier build, and with it that build's outdated
+# packages, however often the image is rebuilt.
+ARG SECURITY_REFRESH=unset
+RUN echo "Security refresh: ${SECURITY_REFRESH}" \
+    && apk upgrade --no-cache \
     && apk add --no-cache \
     bash \
     curl \
@@ -55,6 +61,9 @@ RUN npm install --no-audit --no-fund && npm cache clean --force && \
 # available to any book served by this image, but it stays inert unless a
 # book opts in through book.json — so nobody inherits someone else's footer.
 COPY gitbook-plugin-site-footer /gitbook/node_modules/gitbook-plugin-site-footer
+
+# The theme list in the reading settings menu. Also off until a book asks for it.
+COPY gitbook-plugin-theme-menu /gitbook/node_modules/gitbook-plugin-theme-menu
 
 # Copy the sample book only. Repository scaffolding (git metadata, CI
 # definitions, the CLI source, compose files) has no business in the served

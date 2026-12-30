@@ -1,0 +1,586 @@
+/* Theme: API Reference — for developer and API documentation.
+ * White page, pine green and dark code panels. On a wide screen the code sits
+ * beside the text that explains it. Tables are dense and easy to scan.
+ * Change the colour by editing --tg-accent, here and in the two reading modes.
+ * Selected via book.json:  "styles": { "website": "themes/api-reference.css" }
+ */
+
+:root {
+    color-scheme: light;
+    --tg-accent: #0a6652;
+    --tg-bg: #ffffff;
+    --tg-sidebar-bg: #f6f8f6;
+    --tg-panel: #ffffff;
+    --tg-border: #dde4e0;
+    --tg-control: #84918b;
+    --tg-text: #14201c;
+    --tg-muted: #53605b;
+    --tg-code-chip: #eaf0ed;
+    --tg-code-bg: #101b18;
+    --tg-code-text: #e4ece8;
+    --tg-code-comment: #93a39e;
+    --tg-code-keyword: #f0c36a;
+    --tg-code-string: #8fd3b8;
+    --tg-code-number: #f2a97e;
+    --tg-code-name: #9cc7f0;
+    --tg-info: #1d5a9e;
+    --tg-tip: #0a6652;
+    --tg-warning: #85500c;
+    --tg-danger: #b3261e;
+    --tg-radius: 6px;
+    --tg-button-radius: 6px;
+    --tg-width: 1080px;
+    --tg-size: 15px;
+    --tg-leading: 1.6;
+    --tg-font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+    --tg-heading-font: var(--tg-font);
+    --tg-heading-weight: 650;
+    --tg-mono: ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+/* Reading modes, picked by the reader with the A button in the toolbar */
+.book.color-theme-1 {
+    color-scheme: light;
+    --tg-accent: #0d5a49;
+    --tg-bg: #f5ecd8;
+    --tg-sidebar-bg: #eee3ca;
+    --tg-panel: #fbf5e7;
+    --tg-border: #dccfb0;
+    --tg-control: #8a7d5f;
+    --tg-text: #2c2a1e;
+    --tg-muted: #5b543e;
+    --tg-code-chip: #e7dbbd;
+    --tg-code-bg: #23291f;
+    --tg-code-text: #f0e8d4;
+    --tg-code-comment: #aba586;
+    --tg-code-keyword: #f0c36a;
+    --tg-code-string: #a9d3a0;
+    --tg-code-number: #f2a97e;
+    --tg-code-name: #a8c9e4;
+    --tg-info: #24507f;
+    --tg-tip: #0d5a49;
+    --tg-warning: #74430a;
+    --tg-danger: #972118;
+}
+
+.book.color-theme-2 {
+    color-scheme: dark;
+    --tg-accent: #5fd0b0;
+    --tg-bg: #0f1513;
+    --tg-sidebar-bg: #0b100f;
+    --tg-panel: #19211e;
+    --tg-border: #26312d;
+    --tg-control: #6a7a74;
+    --tg-text: #e0e8e4;
+    --tg-muted: #9baaa4;
+    --tg-code-chip: #1e2825;
+    --tg-code-bg: #080c0b;
+    --tg-code-text: #dfe8e4;
+    --tg-code-comment: #93a39e;
+    --tg-code-keyword: #f0c36a;
+    --tg-code-string: #8fd3b8;
+    --tg-code-number: #f2a97e;
+    --tg-code-name: #9cc7f0;
+    --tg-info: #8dbdf0;
+    --tg-tip: #5fd0b0;
+    --tg-warning: #e8b765;
+    --tg-danger: #ff9a8f;
+}
+
+/* Worked out from the palette, so changing the accent changes these too */
+.book {
+    --tg-accent-soft: color-mix(in srgb, var(--tg-accent) 11%, transparent);
+    --tg-scale: 1;
+}
+
+/* The reader's text size buttons */
+.book.font-size-0 { --tg-scale: 0.75; }
+.book.font-size-1 { --tg-scale: 0.875; }
+.book.font-size-3 { --tg-scale: 1.375; }
+.book.font-size-4 { --tg-scale: 2; }
+
+/* The reader's Serif button */
+.book.font-family-0 { --tg-font: Georgia, "Times New Roman", serif; }
+
+.book.book,
+.book.book .book-header,
+.book.book .book-summary {
+    font-family: var(--tg-font);
+    -webkit-font-smoothing: antialiased;
+}
+
+.book.book .book-body {
+    background: var(--tg-bg);
+    color: var(--tg-text);
+}
+
+/* ---- Sidebar ---- */
+
+.book.book .book-summary {
+    background: var(--tg-sidebar-bg);
+    border-right: 1px solid var(--tg-border);
+    color: var(--tg-muted);
+
+    & ul.summary {
+        padding: 4px 10px 32px;
+
+        & li a,
+        & li span {
+            margin: 1px 0;
+            padding: 8px 12px 8px 30px;
+            border-radius: var(--tg-radius);
+            background: transparent;
+            color: var(--tg-muted);
+            font-weight: 400;
+            line-height: 1.4;
+            white-space: normal;
+        }
+
+        @media (hover: hover) {
+            & li a:hover {
+                background: var(--tg-accent-soft);
+                color: var(--tg-text);
+                text-decoration: none;
+            }
+        }
+
+        & li.active > a {
+            background: var(--tg-accent-soft);
+            color: var(--tg-accent);
+            font-weight: 600;
+        }
+
+        & li b { font-weight: inherit; }
+        & li ul { padding-left: 14px; }
+
+        & li.header {
+            padding: 24px 12px 6px;
+            color: var(--tg-text);
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: none;
+        }
+
+        & li.divider {
+            margin: 16px 12px;
+            background: var(--tg-border);
+        }
+    }
+
+    & .exc-trigger { top: 11px; }
+}
+
+.book.book #book-search-input {
+    margin: 0 0 4px;
+    padding: 14px 10px 8px;
+    border: 0;
+    background: transparent;
+
+    & input {
+        padding: 8px 12px;
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-radius);
+        background: var(--tg-bg);
+        color: var(--tg-text);
+        font: inherit;
+    }
+
+    & input::placeholder { color: var(--tg-muted); opacity: 1; }
+}
+
+/* ---- Toolbar ---- */
+
+.book.book .book-header {
+    color: var(--tg-muted);
+
+    & .btn,
+    & h1 { color: var(--tg-muted); }
+
+    @media (hover: hover) {
+        & .btn:hover { color: var(--tg-text); }
+    }
+
+    & .dropdown-menu {
+        border: 1px solid var(--tg-border);
+        border-radius: 8px;
+        background: var(--tg-panel);
+
+        & .buttons { border-color: var(--tg-border); }
+        & .button { color: var(--tg-muted); }
+        @media (hover: hover) {
+            & .button:hover { color: var(--tg-text); }
+        }
+        & .dropdown-caret .caret-inner { border-bottom-color: var(--tg-panel); }
+    }
+}
+
+/* ---- Page ---- */
+
+.book.book .book-body .page-wrapper .page-inner {
+    max-width: var(--tg-width);
+    padding: 24px 20px 48px;
+}
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    overflow: visible;
+    background: transparent;
+    color: var(--tg-text);
+    font-family: var(--tg-font);
+    font-size: calc(var(--tg-size) * var(--tg-scale));
+    line-height: var(--tg-leading);
+
+    & :is(h1, h2, h3, h4, h5, h6) {
+        margin: 1.8em 0 0.6em;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-weight: var(--tg-heading-weight);
+        line-height: 1.2;
+        text-wrap: balance;
+    }
+
+    & h1 { font-size: 2.5em; line-height: 1.08; }
+    & h2 { font-size: 1.6em; }
+    & h3 { font-size: 1.25em; }
+    & :is(h4, h5, h6) { font-size: 1em; }
+    & h6 { color: var(--tg-muted); }
+
+    /* "# Welcome to *Harbour* Street" colours one word of a page title */
+    & h1 em { color: var(--tg-accent); font-style: normal; }
+
+    & :is(p, ul, ol, table, pre, blockquote) { margin: 0 0 1.1em; }
+    & li > :is(ul, ol) { margin: 0.25em 0; }
+    & li { margin: 0.25em 0; }
+    & li::marker { color: var(--tg-muted); }
+    & p { text-wrap: pretty; }
+
+    & a {
+        color: var(--tg-accent);
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.18em;
+    }
+
+    @media (hover: hover) {
+        & a:hover { text-decoration-thickness: 2px; }
+    }
+
+    & hr {
+        height: 1px;
+        margin: 2.5em 0;
+        background: var(--tg-border);
+    }
+
+    & img {
+        display: block;
+        max-width: 100%;
+        height: auto;
+        border-radius: var(--tg-radius);
+    }
+
+    & kbd {
+        padding: 0.1em 0.45em;
+        border: 1px solid var(--tg-control);
+        border-radius: 4px;
+        background: var(--tg-panel);
+        font-family: var(--tg-mono);
+        font-size: 0.85em;
+    }
+
+    /* Code */
+    & code {
+        padding: 0.12em 0.35em;
+        border-radius: 4px;
+        background: var(--tg-code-chip);
+        color: var(--tg-text);
+        font-family: var(--tg-mono);
+        font-size: 0.88em;
+        overflow-wrap: anywhere;
+    }
+
+    & code::before,
+    & code::after { content: none; }
+
+    & pre {
+        padding: 1em 1.15em;
+        border-radius: var(--tg-radius);
+        background: var(--tg-code-bg);
+        color: var(--tg-code-text);
+        line-height: 1.6;
+        overflow: auto;
+    }
+
+    & pre > code {
+        padding: 0;
+        background: none;
+        color: inherit;
+        overflow-wrap: normal;
+    }
+
+    & :is(.hljs-comment, .hljs-quote) { color: var(--tg-code-comment); }
+    & :is(.hljs-keyword, .hljs-selector-tag, .hljs-section, .hljs-doctag) { color: var(--tg-code-keyword); }
+    & :is(.hljs-string, .hljs-regexp, .hljs-symbol, .hljs-bullet, .hljs-addition) { color: var(--tg-code-string); }
+    & :is(.hljs-number, .hljs-literal, .hljs-built_in, .hljs-builtin-name, .hljs-type, .hljs-params, .hljs-meta, .hljs-link) { color: var(--tg-code-number); }
+    & :is(.hljs-attr, .hljs-attribute, .hljs-title, .hljs-name, .hljs-tag, .hljs-variable, .hljs-template-variable, .hljs-selector-id, .hljs-selector-class, .hljs-deletion) { color: var(--tg-code-name); }
+
+    /* Tables */
+    & table { font-variant-numeric: lining-nums tabular-nums; }
+
+    & table :is(tr, tr:nth-child(2n)) {
+        border: 0;
+        background: transparent;
+        color: inherit;
+    }
+
+    & table :is(th, td) {
+        padding: 0.6em 0.9em;
+        border: 0;
+        border-bottom: 1px solid var(--tg-border);
+        vertical-align: top;
+    }
+
+    & table th { font-weight: 600; text-align: left; }
+
+    /* Labels: <b class="tg-get">GET</b>, <b class="tg-warning">Warning</b> */
+    & :is(.tg-get, .tg-note),
+    & blockquote:has(> p:first-child > .tg-note) { --tg-label: var(--tg-info); }
+    & :is(.tg-post, .tg-tip),
+    & blockquote:has(> p:first-child > .tg-tip) { --tg-label: var(--tg-tip); }
+    & :is(.tg-put, .tg-warning),
+    & blockquote:has(> p:first-child > .tg-warning) { --tg-label: var(--tg-warning); }
+    & :is(.tg-delete, .tg-danger),
+    & blockquote:has(> p:first-child > .tg-danger) { --tg-label: var(--tg-danger); }
+
+    & b[class^="tg-"] {
+        display: inline-block;
+        padding: 0.2em 0.55em;
+        border-radius: 5px;
+        background: color-mix(in srgb, var(--tg-label) 13%, transparent);
+        color: var(--tg-label);
+        font-size: 0.8em;
+        font-weight: 600;
+        line-height: 1.35;
+    }
+
+    & b:is(.tg-get, .tg-post, .tg-put, .tg-delete) { font-family: var(--tg-mono); }
+    & :is(h1, h2, h3) b[class^="tg-"] { font-size: 0.62em; vertical-align: 0.18em; }
+
+    /* A quote. With a label at the start it becomes a callout. */
+    & blockquote {
+        padding: 0 0 0 1.5em;
+        border: 0;
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 1.15em;
+    }
+
+    & blockquote > :last-child { margin-bottom: 0; }
+
+    & blockquote:has(> p:first-child > b[class^="tg-"]) {
+        padding: 1em 1.2em;
+        border-radius: var(--tg-radius);
+        background: color-mix(in srgb, var(--tg-label) 9%, var(--tg-bg));
+        font-family: inherit;
+        font-size: 1em;
+    }
+
+    & blockquote > p:first-child > b[class^="tg-"]:first-child { margin-right: 0.4em; }
+
+    /* Footnotes */
+    & sup { font-size: 0.72em; line-height: 0; }
+
+    & blockquote[id^="fn_"] {
+        margin-top: 2em;
+        padding: 0;
+        color: var(--tg-muted);
+        font-family: inherit;
+        font-size: 0.88em;
+    }
+
+    & .site-footer { color: var(--tg-muted); }
+    & .site-footer-heart { color: var(--tg-danger); }
+}
+
+/* ---- Search results ---- */
+
+.book.book #book-search-results .search-results {
+    color: var(--tg-text);
+
+    & .search-results-title {
+        color: var(--tg-text);
+        font-family: var(--tg-heading-font);
+        font-size: 24px;
+        font-weight: var(--tg-heading-weight);
+        opacity: 1;
+        text-align: left;
+        text-transform: none;
+    }
+
+    & .has-results .search-results-item {
+        color: var(--tg-text);
+
+        & a { color: var(--tg-accent); }
+        & p em { background: color-mix(in srgb, var(--tg-warning) 30%, transparent); color: inherit; }
+    }
+}
+
+/* ---- Previous, next and back to top ---- */
+
+.book.book .book-body .navigation {
+    color: var(--tg-muted);
+
+    @media (hover: hover) {
+        &:hover { color: var(--tg-accent); }
+    }
+}
+
+.book.book .back-to-top {
+    right: 24px;
+    bottom: 136px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--tg-control);
+    border-radius: var(--tg-button-radius);
+    background: var(--tg-panel);
+
+    & i {
+        position: static;
+        display: block;
+        color: var(--tg-muted);
+        font-size: 18px;
+        line-height: 42px;
+        text-align: center;
+    }
+
+    @media (hover: hover) {
+        &:hover i { color: var(--tg-accent); }
+    }
+}
+
+/* Wide screens: two buttons in the right margin, clear of the text */
+@media (min-width: 1241px) {
+    .book.book .book-body .page-wrapper .page-inner {
+        max-width: calc(var(--tg-width) + 176px);
+        padding-right: 88px;
+        padding-left: 88px;
+    }
+
+    .book.book .book-body .navigation {
+        top: auto;
+        right: 24px;
+        left: auto;
+        width: 44px;
+        min-width: 0;
+        height: 44px;
+        margin: 0 !important; /* GitBook's script sets an inline margin */
+        border: 1px solid var(--tg-control);
+        border-radius: var(--tg-button-radius);
+        background: var(--tg-panel);
+        font-size: 24px;
+        line-height: 1;
+    }
+
+    .book.book .book-body .navigation-next { bottom: 24px; }
+    .book.book .book-body .navigation-prev { bottom: 76px; }
+}
+
+/* Narrow screens: full-width links that name the page they open */
+@media (max-width: 1240px) {
+    .book.book .book-body .navigation {
+        box-sizing: border-box;
+        padding: 18px 20px 28px;
+        border-top: 1px solid var(--tg-border);
+        color: var(--tg-text);
+        font-size: 15px;
+        line-height: 1.4;
+        text-align: left;
+
+        &::after { content: attr(aria-label); }
+        & i { display: none; }
+    }
+
+    .book.book .book-body .navigation-next { text-align: right; }
+
+    .book.book .back-to-top { bottom: 104px; }
+}
+
+/* Wide tables scroll inside their own box, never the page */
+@media (max-width: 900px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & table {
+            display: block;
+            overflow-x: auto;
+        }
+
+        & td { min-width: 7em; }
+    }
+}
+
+@media (max-width: 600px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        & h1 { font-size: 2em; }
+        & h2 { font-size: 1.45em; }
+    }
+}
+
+/* ---- Keyboard focus ---- */
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal :is(a, pre):focus-visible,
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book #book-search-input input:focus-visible,
+.book.book .book-header .btn:focus-visible,
+.book.book .book-header .button:focus-visible,
+.book.book .navigation:focus-visible,
+.book.book a:focus-visible {
+    outline: 2px solid var(--tg-accent);
+    outline-offset: 2px;
+}
+
+.book.book .book-summary ul.summary li a:focus-visible,
+.book.book .navigation:focus-visible { outline-offset: -2px; }
+
+/* ---- API Reference ---- */
+
+.book.book .book-header { border-bottom: 1px solid var(--tg-border); }
+.book.book .book-body .page-wrapper .page-inner { container-type: inline-size; }
+
+.book.book .book-summary ul.summary li :is(a, span) {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.book.book .book-summary .exc-trigger { top: 9px; }
+
+.book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+    & h1 { font-size: 2.15em; letter-spacing: -0.022em; }
+    & h2 { margin-top: 2.2em; padding-top: 1.5em; border-top: 1px solid var(--tg-border); font-size: 1.45em; letter-spacing: -0.014em; }
+    & h3 { font-size: 1.12em; }
+    & pre { font-size: 0.95em; }
+    & table { font-size: 0.94em; }
+    & table :is(th, td) { padding: 0.5em 0.8em; }
+    & table th { background: var(--tg-sidebar-bg); }
+    & table td:first-child { white-space: nowrap; }
+    & table td:first-child code { padding: 0; background: none; font-weight: 600; }
+}
+
+/* Wide enough for two columns: text on the left, its code on the right */
+@container (min-width: 860px) {
+    .book.book .book-body .page-wrapper .page-inner .markdown-section.normal {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        column-gap: 40px;
+        align-items: start;
+
+        & > * { grid-column: 1; min-width: 0; }
+
+        & > :is(h1, h2, table, hr, pre, div) { grid-column: 1 / -1; }
+
+        /* Code that follows text moves up beside it */
+        & > :is(p, ul, ol, blockquote) + pre {
+            grid-column: 2;
+            grid-row: span 3;
+        }
+
+        & > h2 { margin-bottom: 0.8em; }
+        & > table { margin-top: 0.4em; }
+    }
+}

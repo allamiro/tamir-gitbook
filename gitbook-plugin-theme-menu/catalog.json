@@ -1,0 +1,204 @@
+{
+  "price": "$5",
+  "recover": "",
+  "themes": [
+    {
+      "id": "company-site",
+      "name": "Company Site",
+      "for": "A home page and documentation in one look",
+      "link": ""
+    },
+    {
+      "id": "knowledge-base",
+      "name": "Knowledge Base",
+      "for": "A help site that opens with search and an index",
+      "link": ""
+    },
+    {
+      "id": "product-docs",
+      "name": "Product Docs",
+      "for": "User guides in your own brand colour",
+      "link": ""
+    },
+    {
+      "id": "novel",
+      "name": "Novel",
+      "for": "Books, with chapter openings and large first letters",
+      "link": ""
+    },
+    {
+      "id": "illustrated-book",
+      "name": "Illustrated Book",
+      "for": "Picture books, with a cover and a picture for each chapter",
+      "link": ""
+    },
+    {
+      "id": "storybook",
+      "name": "Storybook",
+      "for": "A book on old paper with pages that turn",
+      "link": ""
+    },
+    {
+      "id": "newsletter",
+      "name": "Newsletter",
+      "for": "Letters with a sign-up form and an archive",
+      "link": ""
+    },
+    {
+      "id": "blog",
+      "name": "Blog",
+      "for": "A personal blog with your profile beside the posts",
+      "link": ""
+    },
+    {
+      "id": "news",
+      "name": "News",
+      "for": "A local paper with sections and headlines",
+      "link": ""
+    },
+    {
+      "id": "magazine",
+      "name": "Magazine",
+      "for": "Issues with a large cover and long stories",
+      "link": ""
+    },
+    {
+      "id": "podcast",
+      "name": "Podcast",
+      "for": "Episodes with a player and pages for the hosts",
+      "link": ""
+    },
+    {
+      "id": "photography",
+      "name": "Photography",
+      "for": "Galleries of large photos on black",
+      "link": ""
+    },
+    {
+      "id": "portfolio",
+      "name": "Portfolio",
+      "for": "Projects of a studio or a designer",
+      "link": ""
+    },
+    {
+      "id": "one-page",
+      "name": "One Page",
+      "for": "One long page for a small business",
+      "link": ""
+    },
+    {
+      "id": "restaurant",
+      "name": "Restaurant",
+      "for": "A menu with prices, opening hours and a booking button",
+      "link": ""
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "for": "A company with services, projects and staff",
+      "link": ""
+    },
+    {
+      "id": "appointments",
+      "name": "Appointments",
+      "for": "Salons, clinics and others who work by appointment",
+      "link": ""
+    },
+    {
+      "id": "shop",
+      "name": "Shop",
+      "for": "Products with prices, each linked to your own payment page",
+      "link": ""
+    },
+    {
+      "id": "author",
+      "name": "Author",
+      "for": "A writer's books, readings and shops",
+      "link": ""
+    },
+    {
+      "id": "event",
+      "name": "Event",
+      "for": "A conference or festival with a timetable of talks",
+      "link": ""
+    },
+    {
+      "id": "course",
+      "name": "Course",
+      "for": "Lessons that remember what the reader has finished",
+      "link": ""
+    },
+    {
+      "id": "resume",
+      "name": "Résumé",
+      "for": "Your work history on one page, ready to print",
+      "link": ""
+    },
+    {
+      "id": "recipes",
+      "name": "Recipes",
+      "for": "Recipes by cooking time, with servings you can change",
+      "link": ""
+    },
+    {
+      "id": "city-guide",
+      "name": "City Guide",
+      "for": "Places to visit, numbered on your own map",
+      "link": ""
+    },
+    {
+      "id": "changelog",
+      "name": "Changelog",
+      "for": "Releases by date: added, changed, fixed and removed",
+      "link": ""
+    },
+    {
+      "id": "software",
+      "name": "Software",
+      "for": "An app, with its features and prices by month or year",
+      "link": ""
+    },
+    {
+      "id": "property",
+      "name": "Property",
+      "for": "Homes to buy or rent, with a filter",
+      "link": ""
+    },
+    {
+      "id": "law-firm",
+      "name": "Law Firm",
+      "for": "Advisers, with problems in the client's own words",
+      "link": ""
+    },
+    {
+      "id": "builder",
+      "name": "Builder",
+      "for": "Trades people, with a slider between before and after",
+      "link": ""
+    },
+    {
+      "id": "gym",
+      "name": "Gym",
+      "for": "A week of classes, with coaches and prices",
+      "link": ""
+    },
+    {
+      "id": "hotel",
+      "name": "Hotel",
+      "for": "Rooms, and a form that sends dates to your booking service",
+      "link": ""
+    },
+    {
+      "id": "charity",
+      "name": "Charity",
+      "for": "An appeal, stories and where the money goes",
+      "link": ""
+    },
+    {
+      "id": "wedding",
+      "name": "Wedding",
+      "for": "The plan of the day, a countdown and a reply form",
+      "link": ""
+    }
+  ]
+}

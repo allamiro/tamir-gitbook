@@ -1,12 +1,13 @@
 name: Weekly security scan
 
 # Rescans the latest published image every week so newly disclosed CVEs in
-# already-shipped layers surface in the Security tab without a new release.
+# already-shipped layers surface in the Security tab without a new release,
+# and after every publish from main so fixed alerts close right away.
 
 on:
   schedule:
     - cron: "0 6 * * 1"  # Every Monday at 06:00 UTC
-  workflow_dispatch: {}
+  workflow_dispatch: {}  # also how docker-publish.yml starts it
 
 jobs:
   scan:

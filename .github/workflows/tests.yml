@@ -32,7 +32,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@v7
-      - uses: DavidAnson/markdownlint-cli2-action@v24
+      - uses: DavidAnson/markdownlint-cli2-action@v25
         with:
           globs: |
             **/*.md
@@ -142,6 +142,16 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check the Apache-2.0 / Enterprise Edition boundary
         run: sh scripts/check-license-boundary.sh
+
+  security-patcher:
+    name: Security patch proposer tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - run: node --test scripts/propose-security-patches.test.js
 
   compose-validate:
     name: Validate docker-compose.yml

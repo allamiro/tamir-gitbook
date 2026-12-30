@@ -59,6 +59,12 @@ jobs:
 
       - uses: docker/setup-buildx-action@v4
 
+      # Changes the build cache key once a day, so the layer that upgrades the
+      # Alpine packages and npm is not replayed from an old build
+      - name: Date for the security refresh layer
+        id: date
+        run: echo "today=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+
       - name: Docker metadata (labels)
         id: meta
         uses: docker/metadata-action@v6
@@ -91,6 +97,7 @@ jobs:
           context: .
           file: ./Dockerfile
           platforms: ${{ matrix.platform }}
+          build-args: SECURITY_REFRESH=${{ steps.date.outputs.today }}
           push: false
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=build-${{ matrix.platform }}
@@ -104,6 +111,7 @@ jobs:
           context: .
           file: ./Dockerfile
           platforms: ${{ matrix.platform }}
+          build-args: SECURITY_REFRESH=${{ steps.date.outputs.today }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=build-${{ matrix.platform }}
           cache-to: type=gha,mode=max,scope=build-${{ matrix.platform }}
@@ -252,4 +260,19 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
           repository: ${{ secrets.DOCKERHUB_USERNAME }}/tamir-gitbook-wiki
           readme-filepath: docs/dockerhub-overview.md
-          short-description: "GitBook wiki server on Node 24 LTS, maintained CLI, zero known CVEs. Multi-arch, signed."
+          short-description: "GitBook wiki server on Node 24 LTS, maintained CLI, scanned daily. Multi-arch, signed."
+
+  # The Security tab keeps the scheduled scan's alerts apart from this
+  # workflow's, so a rebuild only closes them once that scan runs again.
+  rescan:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: merge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write   # to dispatch the scan
+    steps:
+      - name: Rescan the published image
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run trivy-scheduled.yml --ref main --repo "$GITHUB_REPOSITORY"

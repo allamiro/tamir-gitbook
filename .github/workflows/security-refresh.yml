@@ -1,0 +1,218 @@
+name: Security refresh
+
+# Fixes vulnerabilities without waiting for someone to read the Security tab.
+#
+# 1. Scan the published image. Nothing found and npm is current: stop.
+# 2. Rebuild from scratch, which picks up new Alpine packages, the current
+#    npm and in-range engine dependencies. If that helps and the smoke tests
+#    pass, publish it.
+# 3. For npm packages a rebuild cannot fix, update
+#    scripts/patch-vulnerable-deps.sh, rebuild, run the same smoke tests, and
+#    propose the change. If a breaking update fails the tests, retry with the
+#    compatible ones only.
+#
+# Step 3 opens a pull request when the SECURITY_PR_TOKEN secret exists (a
+# fine-grained token for this repository with Contents and Pull requests
+# read/write). Pull requests opened with the built-in token do not start the
+# required checks, so without the secret it files an issue with a link that
+# opens the pull request. With the secret and "Allow auto-merge" enabled,
+# compatible updates merge themselves once the required checks pass.
+
+on:
+  schedule:
+    - cron: "0 4 * * *"  # Every day at 04:00 UTC
+  workflow_dispatch: {}
+
+concurrency:
+  group: security-refresh
+
+env:
+  BRANCH: security/auto-patches
+
+jobs:
+  refresh:
+    name: Rebuild, test and patch
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write   # push the proposal branch
+      actions: write    # dispatch the publish workflow
+      issues: write     # report what needs a person
+      packages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false   # the push below names its own token
+
+      - name: Scan the published image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ghcr.io/${{ github.repository_owner }}/tamir-gitbook-wiki:latest
+          severity: CRITICAL,HIGH
+          format: json
+          output: published.json
+          timeout: 10m
+          trivyignores: .trivyignore
+        env:
+          TRIVY_USERNAME: ${{ github.actor }}
+          TRIVY_PASSWORD: ${{ secrets.GITHUB_TOKEN }}
+
+      # A new npm can fix findings that .trivyignore accepts for the time
+      # being, so an outdated npm is a reason to rebuild as well
+      - name: Decide whether a refresh is needed
+        id: published
+        env:
+          IMAGE: ghcr.io/${{ github.repository_owner }}/tamir-gitbook-wiki:latest
+        run: |
+          n=$(jq '[.Results[]?.Vulnerabilities[]?] | length' published.json)
+          have=$(docker run --rm --entrypoint npm "$IMAGE" --version)
+          want=$(npm view npm@latest version)
+          stale=false; [ "$have" = "$want" ] || stale=true
+          needed=false; if [ "$n" -gt 0 ] || [ "$stale" = true ]; then needed=true; fi
+          { echo "count=$n"; echo "stale=$stale"; echo "needed=$needed"; } >> "$GITHUB_OUTPUT"
+          echo "Published image: $n finding(s), npm $have (latest $want)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild from scratch and smoke-test
+        if: steps.published.outputs.needed == 'true'
+        run: |
+          docker build --pull --no-cache -t wiki:refresh .
+          sh scripts/smoke-test-image.sh wiki:refresh
+
+      - name: Scan the rebuilt image
+        if: steps.published.outputs.needed == 'true'
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: wiki:refresh
+          severity: CRITICAL,HIGH
+          format: json
+          output: rebuilt.json
+          timeout: 10m
+          trivyignores: .trivyignore
+
+      - name: Publish the rebuild if it improves on the published image
+        if: steps.published.outputs.needed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ steps.published.outputs.count }}
+          STALE: ${{ steps.published.outputs.stale }}
+        run: |
+          after=$(jq '[.Results[]?.Vulnerabilities[]?] | length' rebuilt.json)
+          echo "After a rebuild: $after finding(s)" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$after" -lt "$BEFORE" ] || [ "$STALE" = true ]; then
+            gh workflow run docker-publish.yml --ref main
+            echo "Publishing the rebuilt image." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Propose patches for nested npm packages
+        id: propose
+        if: steps.published.outputs.needed == 'true'
+        run: |
+          node scripts/propose-security-patches.js rebuilt.json \
+            scripts/patch-vulnerable-deps.sh summary.md | tee -a "$GITHUB_OUTPUT"
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Rebuild with the patches and smoke-test
+        id: verify
+        if: steps.propose.outputs.changed == 'true'
+        continue-on-error: true
+        run: |
+          try() { docker build -t wiki:patched . && sh scripts/smoke-test-image.sh wiki:patched; }
+          if try; then exit 0; fi
+          echo "::warning::The full set of updates breaks the image; trying the compatible ones only"
+          git checkout scripts/patch-vulnerable-deps.sh
+          node scripts/propose-security-patches.js rebuilt.json \
+            scripts/patch-vulnerable-deps.sh compatible.md --compatible-only > compatible.out
+          grep -q '^changed=true$' compatible.out || exit 1
+          try || exit 1
+          mv compatible.md summary.md
+          echo "major=false" >> "$GITHUB_OUTPUT"
+
+      - name: Scan the patched image
+        if: steps.verify.outcome == 'success'
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: wiki:patched
+          severity: CRITICAL,HIGH
+          format: json
+          output: patched.json
+          timeout: 10m
+          trivyignores: .trivyignore
+
+      - name: Open the pull request, or report what needs a person
+        if: steps.propose.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ secrets.SECURITY_PR_TOKEN }}
+          MAJOR: ${{ steps.verify.outputs.major || steps.propose.outputs.major }}
+          TESTS: ${{ steps.verify.outcome }}
+        run: |
+          title="fix(security): patch vulnerable nested npm packages"
+
+          report() { # title
+            number=$(gh issue list --state open --search "\"$1\" in:title" \
+              --json number --jq '.[0].number // empty')
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file body.md
+            else
+              gh issue create --title "$1" --body-file body.md
+            fi
+          }
+
+          count() { jq '[.Results[]?.Vulnerabilities[]?] | length' "$1"; }
+          problem=""
+          if [ "$TESTS" != "success" ]; then
+            problem="These updates fix known vulnerabilities but break the image's smoke tests, so they need a person."
+          elif [ "$(count patched.json)" -ge "$(count rebuilt.json)" ]; then
+            problem="These updates pass the smoke tests but do not lower the number of findings, so they need a person."
+          fi
+          if [ -n "$problem" ]; then
+            {
+              echo "$problem"
+              echo
+              cat summary.md
+              echo
+              echo "Log: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            } > body.md
+            report "Security patches need manual work"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -m "$title" scripts/patch-vulnerable-deps.sh
+          # Pushed with the pull request token when there is one: pushes with
+          # the built-in token do not start the checks of an open pull request
+          git push --force \
+            "https://x-access-token:${PR_TOKEN:-$GH_TOKEN}@github.com/$GITHUB_REPOSITORY.git" \
+            "HEAD:refs/heads/$BRANCH"
+
+          {
+            echo "Found by Trivy in the built image. The patched image was built, passed the smoke tests and has fewer findings."
+            echo
+            cat summary.md
+          } > body.md
+
+          if [ -z "$PR_TOKEN" ]; then
+            {
+              echo
+              echo "[Open the pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH?expand=1)"
+            } >> body.md
+            report "Security patches are ready to merge"
+            exit 0
+          fi
+
+          export GH_TOKEN="$PR_TOKEN"
+          number=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr edit "$number" --body-file body.md
+          else
+            gh pr create --base main --head "$BRANCH" --title "$title" --body-file body.md
+          fi
+          if [ "$MAJOR" = "false" ]; then
+            gh pr merge "$BRANCH" --auto --squash ||
+              echo "::notice::Auto-merge is not enabled for this repository; merge the pull request by hand"
+          else
+            gh pr merge "$BRANCH" --disable-auto || true
+          fi

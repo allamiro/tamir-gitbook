@@ -1,0 +1,34 @@
+name: Label pull requests
+
+# Labels pull requests by the files they change (.github/labeler.yml) and by
+# their Conventional Commit title.
+#
+# pull_request_target gives forks' pull requests a token that can label. It is
+# safe here because nothing from the pull request is checked out or executed.
+
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/labeler@v7
+      - name: Label by title
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: ${{ github.event.pull_request.title }}
+          URL: ${{ github.event.pull_request.html_url }}
+        run: |
+          case "$TITLE" in
+            feat:*|feat\(*) gh pr edit "$URL" --add-label enhancement ;;
+            fix:*|fix\(*)   gh pr edit "$URL" --add-label bug ;;
+            docs:*|docs\(*) gh pr edit "$URL" --add-label documentation ;;
+          esac
