@@ -33,6 +33,14 @@ This product includes software originally developed by GitBook
    (https://draculatheme.com/spec), Copyright (c) Dracula Theme, licensed
    under the MIT License. A few are lighter or darker here to stay readable.
 
+4. gitbook-plugin-modern-gradient/assets/fonts/
+   Inter-var-latin.woff2: Copyright (c) The Inter Project Authors
+   (https://github.com/rsms/inter). JetBrainsMono-var-latin.woff2:
+   Copyright (c) The JetBrains Mono Project Authors
+   (https://github.com/JetBrains/JetBrainsMono). Both are licensed under the
+   SIL Open Font License, Version 1.1; the license texts are next to the
+   fonts in OFL-Inter.txt and OFL-JetBrainsMono.txt.
+
 Trademarks: "GitBook" is a trademark of GitBook. This project is an
 independent, unaffiliated continuation of the discontinued open-source
 command line interface and is not endorsed by or associated with GitBook.

@@ -1,3 +1,7 @@
+---
+description: "Settings, plugins and PDF output."
+icon: sliders
+---
 # Chapter 2
 
 This chapter covers configuration options and advanced features of GitBook.

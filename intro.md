@@ -1,3 +1,18 @@
+---
+layout: home
+hero:
+  title: "Documentation that keeps up with"
+  highlight: "your infrastructure"
+  tagline: "Write in Markdown, run one container and get a searchable website."
+  quickLinks:
+    - { label: "Getting started", link: "chapter-1/getting-started.md" }
+    - { label: "Configuration", link: "chapter-2/configuration.md" }
+    - { label: "Components", link: "chapter-3/components.md" }
+featured:
+  - { eyebrow: "Guide", title: "Set up your book", text: "The settings in book.json and the plugins worth knowing.", link: "chapter-2/configuration.md", icon: "sliders" }
+  - { eyebrow: "Reference", title: "Building blocks", text: "Callouts, tabs, steps and checklists, each with the Markdown behind it.", link: "chapter-3/components.md", icon: "layers" }
+recent: 5
+---
 # Welcome to Tamir GitBook Wiki
 
 This is a self-hosted GitBook wiki, served by the
@@ -10,6 +25,7 @@ anything across the whole book.
 
 * [Chapter 1](chapter-1/README.md) — start here: what you need and how to get going
 * [Chapter 2](chapter-2/README.md) — configuring your book to your liking
+* [Chapter 3](chapter-3/README.md) — the building blocks and code tools of the Modern Gradient theme
 
 ## Editing this wiki
 

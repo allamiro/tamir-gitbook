@@ -65,6 +65,10 @@ COPY gitbook-plugin-site-footer /gitbook/node_modules/gitbook-plugin-site-footer
 # The theme list in the reading settings menu. Also off until a book asks for it.
 COPY gitbook-plugin-theme-menu /gitbook/node_modules/gitbook-plugin-theme-menu
 
+# The Modern Gradient theme, off until a book lists it. Its tests stay out.
+COPY gitbook-plugin-modern-gradient /gitbook/node_modules/gitbook-plugin-modern-gradient
+RUN rm -rf /gitbook/node_modules/gitbook-plugin-modern-gradient/test
+
 # Copy the sample book only. Repository scaffolding (git metadata, CI
 # definitions, the CLI source, compose files) has no business in the served
 # book: `gitbook build` copies every file it finds into the generated site,
@@ -72,6 +76,7 @@ COPY gitbook-plugin-theme-menu /gitbook/node_modules/gitbook-plugin-theme-menu
 COPY book.json SUMMARY.md intro.md ./
 COPY chapter-1 ./chapter-1
 COPY chapter-2 ./chapter-2
+COPY chapter-3 ./chapter-3
 COPY themes ./themes
 COPY images ./images
 
